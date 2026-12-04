@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momсик — кафе для мам и детей</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#3b3a36;--muted:#857f72;--sage:#9bb59a;--sage-d:#5f7d5c;--sand:#efe6d6;--line:#e6e0d4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(250,247,242,.97);border-bottom:1px solid var(--line);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap;max-width:1040px;margin:0 auto}
+.logo{font-size:22px;font-weight:600;color:var(--sage-d);text-decoration:none}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:14px}
+.lang button{border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px;color:var(--ink);font-family:inherit}
+.lang button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:28px;font-weight:600;margin:0 0 8px;color:var(--sage-d)}
+.lead{color:var(--muted);margin:0 0 24px}
+.hero{background:var(--sand);padding:80px 0;border-bottom:0}
+.hero h1{font-size:40px;line-height:1.2;margin:0 0 14px;font-weight:600}
+.hero p{font-size:18px;margin:0 0 24px;max-width:620px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--sage-d);color:#fff;text-decoration:none;border:0;cursor:pointer;font-size:15px;font-family:inherit;margin:0 8px 8px 0}
+.btn.alt{background:#fff;color:var(--sage-d);border:1px solid var(--sage-d)}
+.btn:disabled{background:#cfc8b9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sand);color:#6a5a40;margin:4px 4px 0 0}
+.menu-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.menu-cols h3{font-size:18px;font-weight:600;margin:0 0 6px;color:var(--sage-d)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.item small{display:block;color:var(--muted);font-size:12px}
+.price{white-space:nowrap;color:var(--sage-d);font-weight:600}
+.allergy{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;font-size:14px}
+.allergy label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--sand);color:#6a5a40;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;margin-bottom:12px}
+.note{font-size:13px;color:#8a6d3b;background:#fbf3e0;border:1px solid #efe0b8;padding:8px 12px;border-radius:10px;margin-bottom:18px}
+.meet{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.meet h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.meet p{margin:0;color:var(--muted);font-size:14px}
+.when{font-weight:600;color:var(--sage-d);font-size:15px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.steps h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chip.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px;display:block}
+.zone rect{fill:#f4efe6;stroke:#e0d8c8;stroke-width:.8}
+.zone text{fill:var(--muted);font-size:13px}
+.tb rect{fill:#fff;stroke:#bfb6a4;stroke-width:.8}
+.tb circle{fill:#d9cfbd}
+.tb.free{cursor:pointer}
+.tb.free:hover rect{stroke:var(--sage-d);stroke-width:1.4}
+.tb.busy rect{fill:#ebe6dc}
+.tb.sel rect{fill:var(--sage);stroke:var(--sage-d)}
+.tb.sel circle{fill:var(--sage-d)}
+.tb.dim{opacity:.3}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:10px 0 0;flex-wrap:wrap}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1px solid #bfb6a4}
+.ok{background:#eef5ec;border:1px solid #cfe2c9;border-radius:14px;padding:18px}
+.err{color:#b04a3a;font-size:13px;min-height:18px;margin:4px 0 8px}
+.hours{border-collapse:collapse;font-size:15px}
+.hours td{padding:4px 18px 4px 0}
+.contact-line{margin:6px 0;font-size:16px}
+.contact-line a{color:var(--sage-d)}
+footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.hero h1{font-size:30px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Momсик</a>
+    <nav class="links">
+      <a href="#zones" data-t="navZones"></a>
+      <a href="#menu" data-t="navMenu"></a>
+      <a href="#nannies" data-t="navNannies"></a>
+      <a href="#meetings" data-t="navMeetings"></a>
+      <a href="#book" data-t="navBook"></a>
+      <a href="#contacts" data-t="navContacts"></a>
+    </nav>
+    <div class="lang">
+      <button data-lang="kk">KZ</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroText"></p>
+    <a class="btn" href="#book" data-t="heroBook"></a>
+    <a class="btn alt" href="#menu" data-t="heroMenu"></a>
+  </div>
+</div>
+
+<section id="zones">
+  <div class="wrap">
+    <h2 data-t="zonesTitle"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-t="zPlay"></h3><p data-t="zPlayText"></p></div>
+      <div class="card"><h3 data-t="zMain"></h3><p data-t="zMainText"></p></div>
+      <div class="card"><h3 data-t="zBiz"></h3><p data-t="zBizText"></p></div>
+      <div class="card"><h3 data-t="zNego"></h3><p data-t="zNegoText"></p></div>
+      <div class="card"><h3 data-t="zEvent"></h3><p data-t="zEventText"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 data-t="menuTitle"></h2>
+    <div class="allergy" id="allergyBox"></div>
+    <p class="lead" data-t="allergyNote"></p>
+    <div class="menu-cols">
+      <div><h3 data-t="menuMain"></h3><div id="menuMain"></div></div>
+      <div><h3 data-t="menuKids"></h3><div id="menuKids"></div></div>
+      <div><h3 data-t="menuDrinks"></h3><div id="menuDrinks"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="nannies">
+  <div class="wrap">
+    <h2 data-t="nanniesTitle"></h2>
+    <div class="note" data-t="nanniesDemo"></div>
+    <div class="grid" id="nannyGrid"></div>
+  </div>
+</section>
+
+<section id="meetings">
+  <div class="wrap">
+    <h2 data-t="meetTitle"></h2>
+    <div class="note" data-t="meetDemo"></div>
+    <div class="grid" id="eventList"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2 data-t="bookTitle"></h2>
+    <div class="note" data-t="bDemo"></div>
+    <div class="steps">
+      <div>
+        <h3 data-t="bStep1"></h3>
+        <div class="chips" id="groupChips"></div>
+        <h3 data-t="bStep2"></h3>
+        <div class="chips" id="dayChips"></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <div class="field"><label data-t="bStart"></label><select id="hourSel"></select></div>
+          <div class="field"><label data-t="bDur"></label><select id="durSel"></select></div>
+        </div>
+        <h3 data-t="bStep3"></h3>
+        <svg class="map" id="map" viewBox="0 0 680 480" role="img"></svg>
+        <div class="legend">
+          <span><i style="background:#fff"></i><span data-t="bFree"></span></span>
+          <span><i style="background:#ebe6dc"></i><span data-t="bBusy"></span></span>
+          <span><i style="background:var(--sage)"></i><span data-t="bSelectedLegend"></span></span>
+        </div>
+        <p class="lead" style="margin:10px 0 0" id="selInfo"></p>
+      </div>
+      <div>
+        <h3 data-t="bStep4"></h3>
+        <form id="bookForm" novalidate>
+          <div class="field"><label data-t="bName"></label><input id="fName" autocomplete="name"></div>
+          <div class="field"><label data-t="bPhone"></label><input id="fPhone" type="tel" placeholder="+7 777 000 00 00"></div>
+          <div class="field"><label data-t="bGuests"></label><input id="fGuests" type="number" min="1" max="20" value="1"></div>
+          <div class="field">
+            <label data-t="bAllergy"></label>
+            <div class="allergy" id="bookAllergy"></div>
+          </div>
+          <div class="field"><label data-t="bWish"></label><textarea id="fWish" rows="3" data-tp="bWishPh"></textarea></div>
+          <div class="err" id="err"></div>
+          <button class="btn" type="submit" data-t="bSubmit"></button>
+        </form>
+        <div class="ok" id="success" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <h2 data-t="contactsTitle"></h2>
+    <table class="hours" style="margin-bottom:16px"><tr><td data-t="hours"></td></tr></table>
+    <p class="contact-line"><span data-t="phone"></span>: <a href="tel:+77777777777">+7 777 777 77 77</a></p>
+    <p class="contact-line">WhatsApp: <a href="https://wa.me/77777777777" target="_blank" rel="noopener">+7 777 777 77 77</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" data-t="footer"></div>
+</footer>
+
+<script>
+const T = {
+ru:{
+navZones:'Залы',navMenu:'Меню',navNannies:'Няни',navMeetings:'Встречи',navBook:'Бронь',navContacts:'Контакты',
+heroTitle:'Пока вы отдыхаете, мы заботимся о детях',heroText:'Кафе для мам с детьми: няни, игровая зона и тихие залы для работы и встреч.',heroBook:'Забронировать место',heroMenu:'Посмотреть меню',
+zonesTitle:'Наши залы',
+zPlay:'Игровой зал',zPlayText:'Няни присматривают за детьми, пока вы отдыхаете. Два столика рядом для родителей с малышами.',
+zMain:'Обычный зал',zMainText:'Спокойно поесть и посидеть с подругами. 30 мест.',
+zBiz:'Бизнес-зал',zBizText:'Места для работы с ноутбуком и встреч. Розетки и тихая атмосфера.',
+zNego:'Переговорные',zNegoText:'Две закрытые переговорные по 6 мест.',
+zEvent:'Ивент-зал',zEventText:'Зал на 15–20 мест для мастер-классов, встреч и мероприятий для мам. Бронируется целиком.',
+menuTitle:'Меню',menuMain:'Основное меню',menuKids:'Детское меню',menuDrinks:'Напитки',
+allergyNote:'Отметьте аллергены ребёнка, и блюда с ними скроются. Меню для детей подходит родителям с любыми ограничениями.',
+alg_milk:'Молоко',alg_egg:'Яйцо',alg_gluten:'Глютен',alg_nuts:'Орехи',alg_fish:'Рыба',alg_soy:'Соя',
+nanniesTitle:'Наши няни',nanniesDemo:'Вымышленные персонажи. Демо-версия для учебного проекта.',years:'лет опыта',qual:'Квалификация',langs:'Языки',spec:'Специализация',
+meetTitle:'Встречи для мам',meetDemo:'Демо-анонсы мероприятий в ивент-зале.',seatsLeft:'мест осталось',register:'Записаться',registered:'Вы записаны',soldOut:'Мест нет',
+bookTitle:'Бронирование',bStep1:'1. Выберите зал',bStep2:'2. Дата и время',bStep3:'3. Стол или зал на карте',bStep4:'4. Ваши данные',
+bDate:'Дата',bStart:'Начало',bDur:'Длительность',h1:'1 час',h2:'2 часа',h3:'3 часа',
+bName:'Имя',bPhone:'Телефон',bGuests:'Гостей',bAllergy:'Аллергии ребёнка',bWish:'Дополнительные пожелания',bWishPh:'Например, стульчик для кормления или тихое место',
+bSubmit:'Забронировать',bFree:'Свободно',bBusy:'Занято',bSelectedLegend:'Выбрано',bSelected:'Выбрано',bNone:'не выбрано',
+bDemo:'Демо: записи сохраняются только в этом браузере, письма и оплата не отправляются.',
+bDone:'Бронь подтверждена',bCode:'Код брони',bNew:'Новая бронь',
+errTable:'Выберите стол или зал на карте.',errName:'Введите имя.',errPhone:'Введите телефон, минимум 10 цифр.',errEnd:'Бронь должна заканчиваться до 23:00.',errBusy:'Это время уже занято.',errGuests:'Гостей больше, чем мест.',
+contactsTitle:'Контакты и часы работы',hours:'Ежедневно, с 8:00 до 23:00',phone:'Телефон',footer:'© Momсик, 2026 · Демо-версия для учебного проекта',
+g_play:'Игровой зал',g_main:'Обычный зал',g_biz:'Бизнес-зал',g_nego:'Переговорные',g_event:'Ивент-зал',
+room_nego:'Переговорная',room_event:'Ивент-зал'
+},
+kk:{
+navZones:'Залдар',navMenu:'Мәзір',navNannies:'Бала күтушілер',navMeetings:'Кездесулер',navBook:'Брондау',navContacts:'Байланыс',
+heroTitle:'Сіз демалыңыз, балаларға біз қамқорлық жасаймыз',heroText:'Балалары бар аналарға арналған кафе: бала күтушілер, ойын аймағы және жұмыс пен кездесулерге арналған тыныш залдар.',heroBook:'Орын брондау',heroMenu:'Мәзірді көру',
+zonesTitle:'Біздің залдар',
+zPlay:'Ойын залы',zPlayText:'Сіз демалғанда бала күтушілер балаларға қарайды. Малышы бар ата-аналарға арналған екі үстел жақын орналасқан.',
+zMain:'Қарапайым зал',zMainText:'Тыныш тамақтану және дос-құрбыларыңызбен отыру. 30 орын.',
+zBiz:'Бизнес-зал',zBizText:'Ноутбукпен жұмыс және кездесулерге арналған орындар. Розеткалар мен тыныш орта.',
+zNego:'Келіссөз бөлмелері',zNegoText:'Әрқайсысында 6 орны бар екі жабық келіссөз бөлмесі.',
+zEvent:'Ивент-зал',zEventText:'Аналарға арналған шеберлік сабақтары мен іс-шаралар үшін 15–20 орынға арналған зал. Толық брондалады.',
+menuTitle:'Мәзір',menuMain:'Негізгі мәзір',menuKids:'Балалар мәзірі',menuDrinks:'Сусындар',
+allergyNote:'Баланың аллергендерін белгілеңіз, сәйкес тағамдар жасырылады.',
+alg_milk:'Сүт',alg_egg:'Жұмыртқа',alg_gluten:'Глютен',alg_nuts:'Жаңғақ',alg_fish:'Балық',alg_soy:'Соя',
+nanniesTitle:'Біздің бала күтушілер',nanniesDemo:'Ойдан шығарылған кейіпкерлер. Оқу жобасына арналған демо-нұсқа.',years:'жыл тәжірибе',qual:'Біліктілік',langs:'Тілдер',spec:'Мамандану',
+meetTitle:'Аналарға арналған кездесулер',meetDemo:'Ивент-залдағы іс-шаралардың демо-анонстары.',seatsLeft:'орын қалды',register:'Жазылу',registered:'Сіз жазылдыңыз',soldOut:'Орын жоқ',
+bookTitle:'Брондау',bStep1:'1. Залды таңдаңыз',bStep2:'2. Күн мен уақыт',bStep3:'3. Картадан үстел немесе зал таңдаңыз',bStep4:'4. Деректеріңіз',
+bDate:'Күн',bStart:'Басталуы',bDur:'Ұзақтығы',h1:'1 сағат',h2:'2 сағат',h3:'3 сағат',
+bName:'Аты',bPhone:'Телефон',bGuests:'Қонақ саны',bAllergy:'Баланың аллергиясы',bWish:'Қосымша тілектер',bWishPh:'Мысалы, тамақтандыру орындығы немесе тыныш орын',
+bSubmit:'Брондау',bFree:'Бос',bBusy:'Бос емес',bSelectedLegend:'Таңдалды',bSelected:'Таңдалды',bNone:'таңдалмады',
+bDemo:'Демо: жазбалар тек осы браузерде сақталады, хаттар мен төлем жіберілмейді.',
+bDone:'Брондау расталды',bCode:'Брондау коды',bNew:'Жаңа брондау',
+errTable:'Картадан үстел немесе залды таңдаңыз.',errName:'Атыңызды енгізіңіз.',errPhone:'Телефонды енгізіңіз, кемінде 10 сан.',errEnd:'Брондау 23:00-ге дейін аяқталуы керек.',errBusy:'Бұл уақыт бос емес.',errGuests:'Қонақ саны орыннан көп.',
+contactsTitle:'Байланыс және жұмыс уақыты',hours:'Күн сайын, 8:00-ден 23:00-ге дейін',phone:'Телефон',footer:'© Momсик, 2026 · Оқу жобасына арналған демо-нұсқа',
+g_play:'Ойын залы',g_main:'Қарапайым зал',g_biz:'Бизнес-зал',g_nego:'Келіссөз бөлмелері',g_event:'Ивент-зал',
+room_nego:'Келіссөз бөлмесі',room_event:'Ивент-зал'
+},
+en:{
+navZones:'Halls',navMenu:'Menu',navNannies:'Nannies',navMeetings:'Meetups',navBook:'Book',navContacts:'Contacts',
+heroTitle:'Relax while we take care of your kids',heroText:'A café for moms with kids: nannies, a play zone, and quiet halls for work and meetings.',heroBook:'Book a spot',heroMenu:'View menu',
+zonesTitle:'Our halls',
+zPlay:'Play hall',zPlayText:'Nannies look after the kids while you relax. Two tables nearby for parents with babies.',
+zMain:'Main hall',zMainText:'A calm place to eat and catch up with friends. 30 seats.',
+zBiz:'Business hall',zBizText:'Spots for laptop work and meetings. Power outlets and a quiet atmosphere.',
+zNego:'Meeting rooms',zNegoText:'Two private rooms, 6 seats each.',
+zEvent:'Event hall',zEventText:'A hall for 15–20 people for workshops and events for moms. Booked as a whole.',
+menuTitle:'Menu',menuMain:'Main menu',menuKids:'Kids\' menu',menuDrinks:'Drinks',
+allergyNote:'Tick your child\'s allergens and matching dishes will be hidden.',
+alg_milk:'Milk',alg_egg:'Egg',alg_gluten:'Gluten',alg_nuts:'Nuts',alg_fish:'Fish',alg_soy:'Soy',
+nanniesTitle:'Our nannies',nanniesDemo:'Fictional characters. Demo version for a study project.',years:'years of experience',qual:'Qualifications',langs:'Languages',spec:'Specialty',
+meetTitle:'Meetups for moms',meetDemo:'Demo announcements for events in the event hall.',seatsLeft:'seats left',register:'Register',registered:'You\'re registered',soldOut:'Sold out',
+bookTitle:'Booking',bStep1:'1. Choose a hall',bStep2:'2. Date and time',bStep3:'3. Table or room on the map',bStep4:'4. Your details',
+bDate:'Date',bStart:'Start',bDur:'Duration',h1:'1 hour',h2:'2 hours',h3:'3 hours',
+bName:'Name',bPhone:'Phone',bGuests:'Guests',bAllergy:'Child\'s allergies',bWish:'Additional wishes',bWishPh:'For example, a high chair or a quiet corner',
+bSubmit:'Book',bFree:'Free',bBusy:'Busy',bSelectedLegend:'Selected',bSelected:'Selected',bNone:'not selected',
+bDemo:'Demo: bookings are saved only in this browser; no emails or payments are sent.',
+bDone:'Booking confirmed',bCode:'Booking code',bNew:'New booking',
+errTable:'Please select a table or room on the map.',errName:'Please enter your name.',errPhone:'Please enter a phone number with at least 10 digits.',errEnd:'Booking must end by 23:00.',errBusy:'This time is already taken.',errGuests:'More guests than seats.',
+contactsTitle:'Contacts and hours',hours:'Daily, 8:00 to 23:00',phone:'Phone',footer:'© Momsik, 2026 · Demo version for a study project',
+g_play:'Play hall',g_main:'Main hall',g_biz:'Business hall',g_nego:'Meeting rooms',g_event:'Event hall',
+room_nego:'Meeting room',room_event:'Event hall'
+}
+};
+let LANG = localStorage.getItem('momsik_lang') || 'ru';
+const t = k => (T[LANG][k] ?? T.ru[k] ?? k);
+const pad = n => String(n).padStart(2,'0');
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOC = {ru:'ru-RU',kk:'kk-KZ',en:'en-US'};
+const DAYS = Array.from({length:7}, (_,i) => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); return d; });
+const fmtDay = d => d.toLocaleDateString(LOC[LANG], {weekday:'short', day:'numeric', month:'short'});
+const ALLERGENS = ['milk','egg','gluten','nuts','fish','soy'];
+const MENU = [
+ {cat:'main',p:2900,a:[],n:{ru:'Салат «Цезарь» с курицей',kk:'Тауықпен «Цезарь» салаты',en:'Caesar salad with chicken'}},
+ {cat:'main',p:2400,a:[],n:{ru:'Греческий салат',kk:'Грек салаты',en:'Greek salad'}},
+ {cat:'main',p:2800,a:[],n:{ru:'Салат с киноа и авокадо',kk:'Киноа мен авокадо салаты',en:'Quinoa and avocado salad'}},
+ {cat:'main',p:2200,a:[],n:{ru:'Суп-пюре из тыквы',kk:'Асқабақ крем-сорпасы',en:'Pumpkin cream soup'}},
+ {cat:'main',p:2000,a:['gluten'],n:{ru:'Куриный суп с лапшой',kk:'Кеспесі бар тауық сорпасы',en:'Chicken noodle soup'}},
+ {cat:'main',p:3600,a:['milk','egg','gluten'],n:{ru:'Паста карбонара',kk:'Карбонара пастасы',en:'Carbonara pasta'}},
+ {cat:'main',p:3200,a:['gluten'],n:{ru:'Паста с томатами и базиликом',kk:'Помидор мен райхан пастасы',en:'Pasta with tomatoes and basil'}},
+ {cat:'main',p:3800,a:['milk'],n:{ru:'Ризотто с грибами',kk:'Саңырауқұлақты ризотто',en:'Mushroom risotto'}},
+ {cat:'main',p:5400,a:['fish'],n:{ru:'Лосось на гриле с овощами',kk:'Көкөністермен грильдегі лосось',en:'Grilled salmon with vegetables'}},
+ {cat:'main',p:3900,a:['soy','gluten'],n:{ru:'Курица терияки с рисом',kk:'Күрішпен терияки тауығы',en:'Teriyaki chicken with rice'}},
+ {cat:'main',p:3500,a:['gluten','egg'],n:{ru:'Бургер с говядиной',kk:'Сиыр етімен бургер',en:'Beef burger'}},
+ {cat:'main',p:1500,a:['gluten','milk'],n:{ru:'Булочка с сыром и зеленью',kk:'Ірімшікті тоқаш',en:'Cheese and herb bun'}},
+ {cat:'main',p:1200,a:['gluten','milk','egg'],n:{ru:'Круассан с шоколадом',kk:'Шоколадты круассан',en:'Chocolate croissant'}},
+ {cat:'main',p:1900,a:['milk','egg','gluten'],n:{ru:'Чизкейк',kk:'Чизкейк',en:'Cheesecake'}},
+ {cat:'main',p:1700,a:['milk'],n:{ru:'Панна котта с ягодами',kk:'Жидекпен панна котта',en:'Panna cotta with berries'}},
+ {cat:'kids',p:1800,a:[],n:{ru:'Овощное пюре с курицей',kk:'Тауықпен көкөніс пюресі',en:'Vegetable purée with chicken'}},
+ {cat:'kids',p:1200,a:['milk'],n:{ru:'Овсяная каша на молоке с ягодами',kk:'Сүтпен сұлы ботқасы, жидектермен',en:'Oatmeal with milk and berries'}},
+ {cat:'kids',p:2000,a:['milk','gluten'],n:{ru:'Мини-пицца на тонком тесте',kk:'Жұқа қамырдағы мини-пицца',en:'Mini pizza on thin dough'}},
+ {cat:'kids',p:1800,a:['milk','gluten'],n:{ru:'Мини-паста с сыром',kk:'Ірімшікпен мини-паста',en:'Mini pasta with cheese'}},
+ {cat:'kids',p:2200,a:['gluten','egg'],n:{ru:'Куриные наггетсы с картофелем',kk:'Картоппен тауық наггетсі',en:'Chicken nuggets with potatoes'}},
+ {cat:'kids',p:2100,a:['egg','gluten'],n:{ru:'Котлетки из индейки с овощами',kk:'Көкөністермен күркетауық котлеттері',en:'Turkey patties with vegetables'}},
+ {cat:'kids',p:1500,a:['milk','egg','gluten'],n:{ru:'Сырники со сметаной',kk:'Қаймақпен сырниктер',en:'Cottage cheese pancakes with sour cream'}},
+ {cat:'kids',p:1400,a:[],n:{ru:'Фруктовая тарелка',kk:'Жемістер табағы',en:'Fruit plate'}},
+ {cat:'kids',p:1000,a:['milk'],n:{ru:'Йогурт с бананом',kk:'Бананмен йогурт',en:'Yogurt with banana'}},
+ {cat:'drinks',p:900,a:[],n:{ru:'Чай, кофе, американо',kk:'Шай, кофе, американо',en:'Tea, coffee, americano'}},
+ {cat:'drinks',p:1200,a:[],n:{ru:'Лимонады (клубника, мята, цитрус)',kk:'Лимонадтар (құлпынай, жалбыз, цитрус)',en:'Lemonades (strawberry, mint, citrus)'}},
+ {cat:'drinks',p:1500,a:[],n:{ru:'Апельсиновый фреш',kk:'Апельсин фреші',en:'Fresh orange juice'}},
+ {cat:'drinks',p:1100,a:[],n:{ru:'Детские смузи (банан, клубника)',kk:'Балаларға арналған смуи (банан, құлпынай)',en:'Kids\' smoothies (banana, strawberry)'}},
+ {cat:'drinks',p:600,a:[],n:{ru:'Детский сок в пакетике',kk:'Балаларға арналған шырын',en:'Kids\' juice box'}},
+ {cat:'drinks',p:1400,a:['milk'],n:{ru:'Молочный коктейль',kk:'Сүт коктейлі',en:'Milkshake'}}
+];
+const NANNIES = [
+ {name:'Айгерим Сейтказина',init:'АС',years:5,qual:{ru:'Педагог дошкольного воспитания, курсы первой помощи детям',kk:'Мектепке дейінгі тәрбие педагогы, балаларға алғашқы көмек курсы',en:'Early childhood educator, child first-aid course'},langs:{ru:'казахский, русский, английский',kk:'қазақ, орыс, ағылшын',en:'Kazakh, Russian, English'},spec:{ru:'Дети 1–4 года, игровые занятия',kk:'1–4 жастағы балалар, ойын сабақтары',en:'Ages 1–4, play activities'}},
+ {name:'Мадина Ерқанатова',init:'МЕ',years:3,qual:{ru:'Няня-воспитатель, сертификат по безопасности в игровых зонах',kk:'Бала күтуші-тәрбиеші, ойын аймақтарының қауіпсіздігі сертификаты',en:'Nanny-educator, play area safety certificate'},langs:{ru:'казахский, русский',kk:'қазақ, орыс',en:'Kazakh, Russian'},spec:{ru:'Дети 3–7 лет, творчество и мелкая моторика',kk:'3–7 жастағы балалар, шығармашылық пен ұсақ моторика',en:'Ages 3–7, arts and fine motor skills'}},
+ {name:'Динара Жумабекова',init:'ДЖ',years:4,qual:{ru:'Психолог детского развития, работа с аллергиями и питанием',kk:'Балалар дамуы психологы, аллергия мен тамақтануды күту',en:'Child development psychologist, allergy and nutrition care'},langs:{ru:'русский, английский',kk:'орыс, ағылшын',en:'Russian, English'},spec:{ru:'Новорождённые и малыши до 3 лет',kk:'Нәрестелер мен 3 жасқа дейінгі балалар',en:'Newborns and toddlers up to 3'}}
+];
+const EVENTS = [
+ {id:'e1',off:1,hour:11,cap:15,title:{ru:'Йога для мам',kk:'Аналарға арналған йога',en:'Yoga for moms'},desc:{ru:'Лёгкая растяжка, пока няни присматривают за детьми.',kk:'Бала күтушілер балаларға қарап тұрғанда жеңіл созылу жаттығулары.',en:'Gentle stretching while nannies look after the kids.'}},
+ {id:'e2',off:3,hour:17,cap:20,title:{ru:'Мастер-класс: прикорм малыша',kk:'Шеберлік сабағы: нәрестеге алғашқы тағам',en:'Workshop: first foods for babies'},desc:{ru:'Как вводить первые блюда и выбирать продукты.',kk:'Алғашқы тағамды қалай енгізу және өнім таңдау.',en:'How to introduce first foods and choose products.'}},
+ {id:'e3',off:6,hour:11,cap:12,title:{ru:'Встреча с детским психологом: режим сна',kk:'Балалар психологымен кездесу: ұйқы тәртібі',en:'Meetup with a child psychologist: sleep routine'},desc:{ru:'Вопросы о сне и режиме дня.',kk:'Ұйқы мен күн тәртібі туралы сұрақтар.',en:'Questions about sleep and daily routine.'}}
+];
+const TABLES = [
+ {id:'play-1',g:'play',x:186,y:118,w:40,h:28,n:4},
+ {id:'play-2',g:'play',x:186,y:164,w:40,h:28,n:4},
+ {id:'main-1',g:'main',x:262,y:96,w:28,h:28,n:2},
+ {id:'main-2',g:'main',x:302,y:96,w:28,h:28,n:2},
+ {id:'main-3',g:'main',x:342,y:96,w:28,h:28,n:2},
+ {id:'main-4',g:'main',x:384,y:96,w:40,h:28,n:4},
+ {id:'main-5',g:'main',x:262,y:150,w:40,h:28,n:4},
+ {id:'main-6',g:'main',x:320,y:150,w:60,h:28,n:6},
+ {id:'main-7',g:'main',x:262,y:204,w:28,h:28,n:2},
+ {id:'main-8',g:'main',x:302,y:204,w:28,h:28,n:2},
+ {id:'main-9',g:'main',x:342,y:204,w:28,h:28,n:2},
+ {id:'main-10',g:'main',x:384,y:204,w:40,h:28,n:4},
+ {id:'biz-1',g:'biz',x:60,y:310,w:28,h:28,n:2},
+ {id:'biz-2',g:'biz',x:110,y:310,w:28,h:28,n:2},
+ {id:'biz-3',g:'biz',x:160,y:310,w:28,h:28,n:2},
+ {id:'biz-4',g:'biz',x:210,y:310,w:28,h:28,n:2},
+ {id:'biz-5',g:'biz',x:60,y:380,w:28,h:28,n:2},
+ {id:'biz-6',g:'biz',x:110,y:380,w:28,h:28,n:2},
+ {id:'biz-7',g:'biz',x:160,y:380,w:28,h:28,n:2},
+ {id:'biz-8',g:'biz',x:210,y:380,w:28,h:28,n:2},
+ {id:'biz-9',g:'biz',x:340,y:310,w:40,h:28,n:4},
+ {id:'nego-1',g:'nego',room:true,x:432,y:262,w:208,h:78,n:6,label:'room_nego',no:'1'},
+ {id:'nego-2',g:'nego',room:true,x:432,y:350,w:208,h:80,n:6,label:'room_nego',no:'2'},
+ {id:'event',g:'event',room:true,x:474,y:50,w:166,h:200,n:20,label:'room_event'}
+];
+const ZONES = [
+ {k:'play',x:40,y:50,w:196,h:200,label:'g_play'},
+ {k:'main',x:244,y:50,w:222,h:200,label:'g_main'},
+ {k:'event',x:474,y:50,w:166,h:200,label:'g_event'},
+ {k:'biz',x:40,y:262,w:380,h:168,label:'g_biz'},
+ {k:'nego1',x:432,y:262,w:208,h:78,label:'g_nego'},
+ {k:'nego2',x:432,y:350,w:208,h:80,label:'g_nego'}
+];
+let bk = {g:'play', day:0, hour:10, dur:1, table:null};
+let bookings = JSON.parse(localStorage.getItem('momsik_bookings') || '[]');
+let regs = JSON.parse(localStorage.getItem('momsik_reg') || '{}');
+let mine = JSON.parse(localStorage.getItem('momsik_mine') || '[]');
+let allergySel = [];
+
+function isBusy(id, dayIdx, hour, dur){
+  const dk = dayKey(DAYS[dayIdx]);
+  return bookings.some(b => b.table === id && b.date === dk && b.hour < hour + dur && hour < b.hour + b.dur);
+}
+function chairs(tb){
+  if (tb.room) return '';
+  const top = Math.ceil(tb.n/2), bot = Math.floor(tb.n/2);
+  let s = '';
+  for (let i=0;i<top;i++){ const cx = tb.x + (i+1)*tb.w/(top+1); s += `<circle cx="${cx}" cy="${tb.y-6}" r="4"/>`; }
+  for (let i=0;i<bot;i++){ const cx = tb.x + (i+1)*tb.w/(bot+1); s += `<circle cx="${cx}" cy="${tb.y+tb.h+6}" r="4"/>`; }
+  return s;
+}
+function drawMap(){
+  let s = '';
+  ZONES.forEach(z => {
+    s += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="#f4efe6" stroke="#e0d8c8" stroke-width=".8"/>`;
+    const lab = z.k.startsWith('nego') ? t('g_nego') + (z.k==='nego1'?' 1':' 2') : t(z.label);
+    s += `<text x="${z.x+12}" y="${z.y+22}" fill="#857f72" font-size="13" font-family="inherit">${esc(lab)}</text>`;
+  });
+  TABLES.forEach(tb => {
+    const busy = isBusy(tb.id, bk.day, bk.hour, bk.dur);
+    const sel = bk.table === tb.id;
+    const inTab = tb.g === bk.g;
+    const cls = ['tb', sel ? 'sel' : (busy ? 'busy' : 'free'), inTab ? '' : 'dim'].join(' ');
+    const rx = tb.room ? 12 : 5;
+    s += `<g class="${cls}" data-id="${tb.id}">`;
+    s += `<rect x="${tb.x}" y="${tb.y}" width="${tb.w}" height="${tb.h}" rx="${rx}"/>`;
+    s += chairs(tb);
+    if (tb.room) s += `<text x="${tb.x+tb.w/2}" y="${tb.y+tb.h/2+5}" text-anchor="middle" fill="#857f72" font-size="13">${esc(t(tb.label))}${tb.no?' '+tb.no:''}</text>`;
+    s += `</g>`;
+  });
+  document.getElementById('map').innerHTML = s;
+  const info = document.getElementById('selInfo');
+  const tb = TABLES.find(x => x.id === bk.table);
+  info.textContent = t('bSelected') + ': ' + (tb ? (tb.room ? t(tb.label) + (tb.no?' '+tb.no:'') : t('g_'+tb.g) + ', ' + tb.n + ' ' + (LANG==='en'?'seats':LANG==='kk'?'орын':'мест')) : t('bNone'));
+}
+function renderGroupChips(){
+  const keys = [['play','g_play'],['main','g_main'],['biz','g_biz'],['nego','g_nego'],['event','g_event']];
+  document.getElementById('groupChips').innerHTML = keys.map(([k,l]) => `<button class="chip ${bk.g===k?'on':''}" data-g="${k}">${t(l)}</button>`).join('');
+}
+function renderDayChips(){
+  document.getElementById('dayChips').innerHTML = DAYS.map((d,i) => `<button class="chip ${bk.day===i?'on':''}" data-day="${i}">${esc(fmtDay(d))}</button>`).join('');
+}
+function renderSelects(){
+  const hs = document.getElementById('hourSel'), ds = document.getElementById('durSel');
+  let h = '';
+  for (let x=8;x<=22;x++) h += `<option value="${x}" ${bk.hour===x?'selected':''}>${pad(x)}:00</option>`;
+  hs.innerHTML = h;
+  ds.innerHTML = [1,2,3].map(d => `<option value="${d}" ${bk.dur===d?'selected':''}>${t(d===1?'h1':d===2?'h2':'h3')}</option>`).join('');
+}
+function renderAllergyBoxes(){
+  const html = ALLERGENS.map(a => `<label><input type="checkbox" value="${a}" ${allergySel.includes(a)?'checked':''}> ${t('alg_'+a)}</label>`).join('');
+  document.getElementById('allergyBox').innerHTML = html;
+  document.getElementById('bookAllergy').innerHTML = ALLERGENS.map(a => `<label><input type="checkbox" class="bkA" value="${a}"> ${t('alg_'+a)}</label>`).join('');
+}
+function renderMenu(){
+  const pr = p => p.toLocaleString(LANG==='en'?'en-US':'ru-RU') + ' ₸';
+  const cats = {main:'menuMain', kids:'menuKids', drinks:'menuDrinks'};
+  Object.keys(cats).forEach(c => {
+    const el = document.getElementById(cats[c] === 'menuMain' ? 'menuMain' : (c==='kids'?'menuKids':'menuDrinks'));
+    el.innerHTML = MENU.filter(m => m.cat === c && !m.a.some(a => allergySel.includes(a))).map(m =>
+      `<div class="item"><div>${esc(m.n[LANG])}${m.a.length?`<small>${m.a.map(a=>esc(t('alg_'+a))).join(', ')}</small>`:''}</div><div class="price">${pr(m.p)}</div></div>`
+    ).join('');
+  });
+}
+function renderNannies(){
+  document.getElementById('nannyGrid').innerHTML = NANNIES.map(n => `
+    <div class="card">
+      <div class="avatar" aria-hidden="true">${esc(n.init)}</div>
+      <h3>${esc(n.name)}</h3>
+      <p><b>${n.years}</b> ${esc(t('years'))}</p>
+      <p style="margin-top:8px"><b>${esc(t('qual'))}:</b> ${esc(n.qual[LANG])}</p>
+      <p style="margin-top:6px"><b>${esc(t('langs'))}:</b> ${esc(n.langs[LANG])}</p>
+      <p style="margin-top:6px"><b>${esc(t('spec'))}:</b> ${esc(n.spec[LANG])}</p>
+    </div>`).join('');
+}
+function renderEvents(){
+  document.getElementById('eventList').innerHTML = EVENTS.map(e => {
+    const d = DAYS[e.off];
+    const left = e.cap - (regs[e.id]||0);
+    let btn;
+    if (mine.includes(e.id)) btn = `<button class="btn" disabled>${esc(t('registered'))}</button>`;
+    else if (left <= 0) btn = `<button class="btn" disabled>${esc(t('soldOut'))}</button>`;
+    else btn = `<button class="btn" data-reg="${e.id}">${esc(t('register'))}</button>`;
+    return `<div class="card" style="grid-column:1/-1"><div class="meet">
+      <div><h3>${esc(e.title[LANG])}</h3><p>${esc(e.desc[LANG])}</p>
+      <p class="when" style="margin-top:6px">${esc(fmtDay(d))}, ${pad(e.hour)}:00 · ${left} ${esc(t('seatsLeft'))}</p></div>
+      <div>${btn}</div></div></div>`;
+  }).join('');
+}
+function renderStatic(){
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  document.documentElement.lang = LANG;
+}
+function renderAll(){
+  renderStatic(); renderAllergyBoxes(); renderMenu(); renderNannies(); renderEvents();
+  renderGroupChips(); renderDayChips(); renderSelects(); drawMap();
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  LANG = b.dataset.lang; localStorage.setItem('momsik_lang', LANG); renderAll();
+}));
+document.getElementById('allergyBox').addEventListener('change', e => {
+  const v = e.target.value; if (!v) return;
+  allergySel = e.target.checked ? [...allergySel, v] : allergySel.filter(x => x !== v);
+  renderMenu();
+});
+document.getElementById('groupChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  bk.g = b.dataset.g; bk.table = null; renderGroupChips(); drawMap();
+});
+document.getElementById('dayChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  bk.day = +b.dataset.day; renderDayChips(); drawMap();
+});
+document.getElementById('hourSel').addEventListener('change', e => { bk.hour = +e.target.value; drawMap(); });
+document.getElementById('durSel').addEventListener('change', e => { bk.dur = +e.target.value; drawMap(); });
+document.getElementById('map').addEventListener('click', e => {
+  const g = e.target.closest('g.tb'); if (!g) return;
+  const tb = TABLES.find(x => x.id === g.dataset.id);
+  if (!tb || tb.g !== bk.g || isBusy(tb.id, bk.day, bk.hour, bk.dur)) return;
+  bk.table = tb.id; drawMap();
+});
+document.getElementById('eventList').addEventListener('click', e => {
+  const b = e.target.closest('[data-reg]'); if (!b) return;
+  const id = b.dataset.reg, ev = EVENTS.find(x => x.id === id);
+  if ((regs[id]||0) >= ev.cap || mine.includes(id)) return;
+  regs[id] = (regs[id]||0) + 1; mine.push(id);
+  localStorage.setItem('momsik_reg', JSON.stringify(regs));
+  localStorage.setItem('momsik_mine', JSON.stringify(mine));
+  renderEvents();
+});
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('err'); err.textContent = '';
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const guests = +document.getElementById('fGuests').value || 0;
+  const wish = document.getElementById('fWish').value.trim();
+  const allergies = [...document.querySelectorAll('.bkA:checked')].map(x => x.value);
+  const tb = TABLES.find(x => x.id === bk.table);
+  let msg = '';
+  if (!tb) msg = t('errTable');
+  else if (isBusy(tb.id, bk.day, bk.hour, bk.dur)) msg = t('errBusy');
+  else if (bk.hour + bk.dur > 23) msg = t('errEnd');
+  else if (name.length < 2) msg = t('errName');
+  else if (phone.replace(/\D/g,'').length < 10) msg = t('errPhone');
+  else if (guests < 1 || guests > tb.n) msg = t('errGuests');
+  if (msg) { err.textContent = msg; return; }
+  const code = 'MS-' + Math.floor(1000 + Math.random()*9000);
+  const b = {code, table:tb.id, group:tb.g, date:dayKey(DAYS[bk.day]), day:bk.day, hour:bk.hour, dur:bk.dur, name, phone, guests, allergies, wish};
+  bookings.push(b);
+  localStorage.setItem('momsik_bookings', JSON.stringify(bookings));
+  const d = DAYS[bk.day];
+  const box = document.getElementById('success');
+  const place = tb.room ? t(tb.label) + (tb.no?' '+tb.no:'') : t('g_'+tb.g);
+  box.innerHTML = `<h3 style="margin:0 0 6px;color:var(--sage-d)">${esc(t('bDone'))}</h3>
+    <p style="margin:0 0 4px"><b>${esc(t('bCode'))}:</b> ${esc(code)}</p>
+    <p style="margin:0 0 4px">${esc(place)} · ${esc(fmtDay(d))} · ${pad(b.hour)}:00–${pad(b.hour+b.dur)}:00</p>
+    <p style="margin:0 0 12px">${esc(name)}, ${esc(phone)}</p>
+    <button class="btn alt" id="again" type="button">${esc(t('bNew'))}</button>`;
+  box.style.display = 'block';
+  document.getElementById('bookForm').style.display = 'none';
+  document.getElementById('again').addEventListener('click', () => {
+    box.style.display = 'none';
+    document.getElementById('bookForm').style.display = 'block';
+    bk.table = null; document.getElementById('fName').value=''; document.getElementById('fPhone').value=''; document.getElementById('fWish').value='';
+    renderAll();
+  });
+  bk.table = null;
+  drawMap();
+});
+
+renderAll();
+</script>
+</body>
+</html>
