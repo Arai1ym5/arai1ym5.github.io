@@ -8,132 +8,214 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#3b3a36;--muted:#857f72;--sage:#9bb59a;--sage-d:#5f7d5c;--sand:#efe6d6;--line:#e6e0d4}
+:root{--ink:#2F2A44;--muted:#6F6A85;--cream:#FFF8F0;--peach:#FFE3D3;--coral:#FF8A65;--sun:#FFC857;--teal:#2BB3A3;--mint:#BFF0E0;--lilac:#CDBFFF;--sky:#7EC8FF;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(250,247,242,.97);border-bottom:1px solid var(--line);z-index:5}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap;max-width:1040px;margin:0 auto}
-.logo{font-size:22px;font-weight:600;color:var(--sage-d);text-decoration:none}
-.links{display:flex;gap:16px;flex-wrap:wrap}
-.links a{color:var(--ink);text-decoration:none;font-size:14px}
-.lang button{border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px;color:var(--ink);font-family:inherit}
-.lang button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-h2{font-size:28px;font-weight:600;margin:0 0 8px;color:var(--sage-d)}
-.lead{color:var(--muted);margin:0 0 24px}
-.hero{background:var(--sand);padding:80px 0;border-bottom:0}
-.hero h1{font-size:40px;line-height:1.2;margin:0 0 14px;font-weight:600}
-.hero p{font-size:18px;margin:0 0 24px;max-width:620px}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--sage-d);color:#fff;text-decoration:none;border:0;cursor:pointer;font-size:15px;font-family:inherit;margin:0 8px 8px 0}
-.btn.alt{background:#fff;color:var(--sage-d);border:1px solid var(--sage-d)}
-.btn:disabled{background:#cfc8b9;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px;font-weight:600}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sand);color:#6a5a40;margin:4px 4px 0 0}
-.menu-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.menu-cols h3{font-size:18px;font-weight:600;margin:0 0 6px;color:var(--sage-d)}
-.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.item small{display:block;color:var(--muted);font-size:12px}
-.price{white-space:nowrap;color:var(--sage-d);font-weight:600}
-.allergy{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;font-size:14px}
-.allergy label{display:flex;align-items:center;gap:6px;cursor:pointer}
-.avatar{width:72px;height:72px;border-radius:50%;background:var(--sand);color:#6a5a40;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;margin-bottom:12px}
-.note{font-size:13px;color:#8a6d3b;background:#fbf3e0;border:1px solid #efe0b8;padding:8px 12px;border-radius:10px;margin-bottom:18px}
-.meet{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.meet h3{margin:0 0 4px;font-size:18px;font-weight:600}
-.meet p{margin:0;color:var(--muted);font-size:14px}
-.when{font-weight:600;color:var(--sage-d);font-size:15px}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.steps h3{font-size:16px;font-weight:600;margin:0 0 10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
-.chip.on{background:var(--sage);color:#fff;border-color:var(--sage)}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px;display:block}
-.zone rect{fill:#f4efe6;stroke:#e0d8c8;stroke-width:.8}
-.zone text{fill:var(--muted);font-size:13px}
-.tb rect{fill:#fff;stroke:#bfb6a4;stroke-width:.8}
-.tb circle{fill:#d9cfbd}
-.tb.free{cursor:pointer}
-.tb.free:hover rect{stroke:var(--sage-d);stroke-width:1.4}
-.tb.busy rect{fill:#ebe6dc}
-.tb.sel rect{fill:var(--sage);stroke:var(--sage-d)}
-.tb.sel circle{fill:var(--sage-d)}
-.tb.dim{opacity:.3}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:10px 0 0;flex-wrap:wrap}
-.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1px solid #bfb6a4}
-.ok{background:#eef5ec;border:1px solid #cfe2c9;border-radius:14px;padding:18px}
-.err{color:#b04a3a;font-size:13px;min-height:18px;margin:4px 0 8px}
-.hours{border-collapse:collapse;font-size:15px}
-.hours td{padding:4px 18px 4px 0}
-.contact-line{margin:6px 0;font-size:16px}
-.contact-line a{color:var(--sage-d)}
-footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
-@media (max-width:760px){.steps{grid-template-columns:1fr}.hero h1{font-size:30px}h2{font-size:24px}}
-:root{--bg:#fff8ee;--card:#fff;--ink:#2f2a44;--muted:#6f6a85;--sage:#2bb3a3;--sage-d:#1f8f82;--sand:#ffe9c7;--line:#f1e4cf;--sun:#ffc857;--coral:#ff8a65;--sky:#7ec8ff;--lilac:#b7a6ff}
-body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);font-size:16px}
-h1,h2,h3,.logo,.btn,.chip,.lang button{font-family:"Fredoka",system-ui,sans-serif}
 html{scroll-behavior:smooth}
-header{background:rgba(255,248,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.logo{color:var(--coral);font-size:28px}
-.links a{font-weight:700;font-family:"Nunito",sans-serif}
-.links a:hover{color:var(--sage-d)}
-section{padding:76px 0;border-bottom:0}
-section:nth-of-type(even){background:#fff}
-h2{font-size:36px;color:var(--ink)}
-.lead{color:var(--muted)}
-.hero{background:linear-gradient(135deg,#ffe9c7 0%,#c9f1ea 55%,#d9ceff 100%);padding:80px 0 96px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.hero h1{font-size:52px;color:var(--ink);line-height:1.12}
-.hero p{font-size:19px;color:#4a4560;max-width:520px}
-.hero-art{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
-.float{animation:bob 5s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.btn{background:var(--coral);box-shadow:0 8px 20px rgba(255,138,101,.35);transition:transform .2s,box-shadow .2s;font-weight:600;font-size:16px;padding:14px 24px}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,138,101,.45)}
-.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo,.btn,.pill,.price,.lang button{font-family:"Fredoka",system-ui,sans-serif}
+h1,h2,h3{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:600;color:var(--ink);text-decoration:none}
+.logo-dot{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--coral));display:inline-block;animation:bob 4s ease-in-out infinite}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;transition:background .25s,color .25s}
+.links a:hover{background:var(--mint)}
+.lang{display:flex;gap:6px}
+.lang button{border:2px solid var(--ink);background:transparent;padding:4px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);transition:all .25s}
+.lang button.on,.lang button:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:70px 0 40px;background:linear-gradient(165deg,#FFF1E6 0%,#FFE3D3 40%,#E9E2FF 100%);overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(38px);opacity:.7;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(47,42,68,.08);margin-bottom:18px}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--teal);animation:twinkle 2s ease-in-out infinite}
+.hero h1{font-size:60px;line-height:1.05;font-weight:700;animation:rise .9s both}
+.hl{position:relative;color:var(--coral);white-space:nowrap;z-index:0}
+.hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:16px;background:var(--sun);opacity:.6;border-radius:8px;z-index:-1}
+.hero p.sub{font-size:19px;color:#4A4560;max-width:520px;margin:20px 0 28px;animation:rise .9s .15s both}
+.cta{animation:rise .9s .3s both;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;border:0;cursor:pointer;font-size:17px;font-weight:600;box-shadow:0 10px 24px rgba(255,138,101,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 30px rgba(255,138,101,.5)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 8px 20px rgba(47,42,68,.08)}
 .btn.alt:hover{background:var(--ink);color:#fff}
-.card{border:0;border-radius:24px;box-shadow:0 10px 30px rgba(47,42,68,.08);transition:transform .35s ease,box-shadow .35s ease;overflow:hidden;padding:20px}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(47,42,68,.14)}
-.card h3{font-size:22px;color:var(--ink)}
-.card p{color:var(--muted)}
-.zone-art{width:calc(100% + 40px);margin:-20px -20px 16px;display:block}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.item{border-bottom:1px dashed #eadfcb}
-.price{color:var(--coral);font-family:"Fredoka",sans-serif;font-size:16px}
-.menu-cols h3{color:var(--sage-d);font-size:22px}
-.avatar{background:linear-gradient(135deg,var(--sky),var(--lilac));color:#fff;width:84px;height:84px;font-size:28px;box-shadow:0 8px 20px rgba(126,200,255,.4)}
-.note{background:#fff3d6;border:0;color:#7a5a14;border-radius:16px;font-size:14px}
-.chip{border:2px solid #fff;background:#fff;box-shadow:0 4px 12px rgba(47,42,68,.06);font-weight:600}
-.chip.on{background:var(--sage);border-color:var(--sage)}
-.ok{background:#e9fbf5;border:0;border-radius:20px}
-.map{border:0;border-radius:24px;box-shadow:0 10px 30px rgba(47,42,68,.08)}
-.field input,.field select,.field textarea{border:2px solid #f1e4cf;border-radius:14px}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage)}
-.tb.free:hover rect{stroke:var(--coral);stroke-width:2}
-.tb.sel rect{fill:var(--sun);stroke:var(--coral)}
+.btn:disabled{background:#d9d2c6;box-shadow:none;cursor:default;transform:none}
+.stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;animation:rise .9s .45s both}
+.stat{background:#fff;border-radius:22px;padding:14px 20px;box-shadow:0 8px 22px rgba(47,42,68,.07);min-width:128px}
+.stat b{display:block;font-family:"Fredoka";font-size:28px;color:var(--teal);line-height:1.1}
+.stat span{font-size:14px;color:var(--muted);font-weight:600}
+.hero-art{width:100%;height:auto;display:block;animation:rise 1.2s .2s both}
+
+/* marquee */
+.band{background:var(--ink);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:30px -20px 0}
+.marq{display:flex;width:max-content;animation:marq 28s linear infinite;font-family:"Fredoka";font-size:24px;font-weight:600}
+.marq span{padding-right:34px;white-space:nowrap}
+.marq span::after{content:"✦";color:var(--sun);margin-left:34px}
+
+/* headings */
+.kicker{font-family:"Fredoka";color:var(--teal);font-weight:600;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:48px;line-height:1.1;margin:8px 0 14px;font-weight:700}
+h2 em{font-style:normal;color:var(--coral)}
+.lead{color:var(--muted);font-size:18px;max-width:600px;margin:0 0 40px}
+
+/* halls */
+.halls{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.hall{background:#fff;border-radius:30px;padding:0 0 22px;overflow:hidden;box-shadow:0 12px 30px rgba(47,42,68,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;position:relative}
+.hall:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 26px 50px rgba(47,42,68,.16)}
+.hall:nth-child(1){grid-column:span 3}
+.hall:nth-child(2){grid-column:span 3}
+.hall:nth-child(3){grid-column:span 2}
+.hall:nth-child(4){grid-column:span 2}
+.hall:nth-child(5){grid-column:span 2}
+.hall svg{width:100%;height:auto;display:block}
+.hall h3{font-size:24px;padding:18px 22px 6px}
+.hall p{padding:0 22px;color:var(--muted);margin:0;font-size:15px}
+
+/* menu */
+.menu-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.allergy{display:flex;flex-wrap:wrap;gap:10px}
+.allergy label{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(47,42,68,.06);user-select:none;transition:transform .2s}
+.allergy label:hover{transform:translateY(-2px)}
+.allergy input{accent-color:var(--coral);width:16px;height:16px}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.menu-col{background:#fff;border-radius:30px;padding:24px;box-shadow:0 12px 30px rgba(47,42,68,.07)}
+.menu-col.kids{background:linear-gradient(160deg,#FFF3C4,#FFFFFF 60%);border:3px dashed var(--sun)}
+.menu-col h3{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dish{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #efe4d3;transition:transform .25s}
+.dish:hover{transform:translateX(6px)}
+.dish b{font-weight:800;font-size:16px;display:block}
+.dish small{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:11px;background:var(--peach);color:#8a4a2e;border-radius:999px;padding:2px 8px;font-weight:700}
+.price{background:var(--sun);border-radius:999px;padding:5px 12px;font-weight:600;white-space:nowrap;font-size:15px}
+
+/* nannies */
+.nannies{background:linear-gradient(180deg,#fff 0%,#EAF9F4 100%)}
+.nanny-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nanny{background:#fff;border-radius:34px;padding:26px 22px;text-align:center;box-shadow:0 14px 34px rgba(47,42,68,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nanny:hover{transform:translateY(-8px)}
+.nanny svg{width:150px;height:150px;margin:-4px auto 12px;display:block}
+.nanny h3{font-size:22px}
+.nanny .yrs{display:inline-block;margin:8px 0 12px;background:var(--mint);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.nanny p{margin:6px 0;color:var(--muted);font-size:15px}
+.nanny p b{color:var(--ink)}
+
+/* meetups */
+.meets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.meet{background:#fff;border-radius:30px;padding:24px;box-shadow:0 12px 30px rgba(47,42,68,.08);display:flex;flex-direction:column;gap:14px;transition:transform .35s}
+.meet:hover{transform:translateY(-6px) rotate(.6deg)}
+.date{display:flex;align-items:center;gap:12px}
+.date-badge{background:var(--coral);color:#fff;border-radius:20px;padding:10px 14px;text-align:center;font-family:"Fredoka";min-width:76px}
+.date-badge b{display:block;font-size:34px;line-height:1}
+.date-badge span{font-size:13px;font-weight:600;text-transform:uppercase}
+.meet h3{font-size:22px}
+.meet p{margin:0;color:var(--muted);font-size:15px}
+.seats{font-weight:700;color:var(--teal);font-size:14px}
+.meet .btn{padding:12px 18px;font-size:15px;align-self:flex-start;box-shadow:none}
+
+/* booking */
+.book{background:linear-gradient(170deg,#E9E2FF 0%,#FFF8F0 60%)}
+.steps{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.panel{background:#fff;border-radius:32px;padding:26px;box-shadow:0 14px 34px rgba(47,42,68,.08)}
+.panel h3{font-size:20px;margin:6px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);transition:all .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:2px solid #efe4d3;border-radius:16px;font:inherit;background:#fffdf9;color:var(--ink);transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal)}
+.map{width:100%;height:auto;display:block;background:#FFFDF9;border-radius:24px;border:2px solid #f3ead9}
+.zone rect{fill:#f7f0e4;stroke:#eadcc4}
+.zone text{fill:#8a7a5a;font-weight:600}
+.tb rect{fill:#fff;stroke:#c8bda8;stroke-width:1}
+.tb circle{fill:#dcd2c0}
+.tb.free{cursor:pointer}
+.tb.free:hover rect{stroke:var(--coral);stroke-width:2.2}
+.tb.busy rect{fill:#eee9df}
+.tb.sel rect{fill:var(--sun);stroke:var(--coral);stroke-width:2}
 .tb.sel circle{fill:var(--coral)}
-.when{color:var(--coral)}
-footer{background:var(--ink);color:#cfc8e6;border:0}
-footer .wrap{color:#cfc8e6}
+.tb.dim{opacity:.3}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:middle;border:1.5px solid #c8bda8}
+.err{color:#b04a3a;font-size:14px;min-height:20px;margin:4px 0 8px;font-weight:700}
+.ok{background:#E8FAF4;border-radius:26px;padding:22px}
+.ok h3{color:var(--teal)}
+.sel-info{font-weight:700;color:var(--ink);margin-top:12px}
+.note{background:#FFF3C4;color:#7a5a14;border-radius:18px;padding:12px 16px;font-size:14px;font-weight:600;margin-bottom:22px}
+
+/* contacts */
+.contact{background:linear-gradient(135deg,var(--teal) 0%,var(--sky) 100%);color:#fff;border-radius:44px;padding:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact h2 em{color:var(--sun)}
+.contact p{font-size:18px;margin:6px 0}
+.contact .hours{font-family:"Fredoka";font-size:26px;font-weight:600;margin:16px 0}
+.contact-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.contact .btn{background:#fff;color:var(--ink);box-shadow:none}
+.contact .btn.wa{background:#25D366;color:#fff}
+.contact svg{width:100%;height:auto;max-width:360px;justify-self:center}
+
+footer{background:var(--ink);color:#CFC8E6;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* animations */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bob{animation:bob 4.5s ease-in-out infinite}
+.drift{animation:drift 10s ease-in-out infinite}
+.spin{animation:spin 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.steam{animation:steam 2.6s ease-in infinite}
+.tw{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hall.reveal:nth-child(2){transition-delay:.08s}
+.hall.reveal:nth-child(3){transition-delay:.16s}
+.hall.reveal:nth-child(4){transition-delay:.24s}
+.hall.reveal:nth-child(5){transition-delay:.32s}
+.hall.reveal:nth-child(6){transition-delay:.4s}
+
+@media (max-width:980px){
+  .hero-grid,.steps,.contact{grid-template-columns:1fr}
+  .halls{grid-template-columns:1fr 1fr}
+  .hall:nth-child(n){grid-column:span 1}
+  .hall:first-child{grid-column:span 2}
+  .menu-cols,.nanny-grid,.meets{grid-template-columns:1fr}
+  .hero h1{font-size:44px}
+  h2{font-size:36px}
+  .links{display:none}
+}
+@media (max-width:560px){
+  .halls{grid-template-columns:1fr}
+  .hall:first-child{grid-column:auto}
+  .two{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .contact{padding:30px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero h1{font-size:38px}h2{font-size:28px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <a class="logo" href="#top">Momсик</a>
+    <a class="logo" href="#top"><span class="logo-dot"></span>Momсик</a>
     <nav class="links">
-      <a href="#zones" data-t="navZones"></a>
+      <a href="#halls" data-t="navZones"></a>
       <a href="#menu" data-t="navMenu"></a>
       <a href="#nannies" data-t="navNannies"></a>
       <a href="#meetings" data-t="navMeetings"></a>
@@ -149,93 +231,168 @@ footer .wrap{color:#cfc8e6}
 </header>
 
 <div class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid"><div>
-    <h1 data-t="heroTitle"></h1>
-    <p data-t="heroText"></p>
-    <a class="btn" href="#book" data-t="heroBook"></a>
-    <a class="btn alt" href="#menu" data-t="heroMenu"></a>
+  <div class="orb" style="width:340px;height:340px;background:#FFC857;left:-80px;top:120px"></div>
+  <div class="orb" style="width:300px;height:300px;background:#BFF0E0;right:-60px;top:40px"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge" data-t="badge"><i></i></span>
+      <h1 data-t="heroTitleHtml"></h1>
+      <p class="sub" data-t="heroText"></p>
+      <div class="cta">
+        <a class="btn" href="#book" data-t="heroBook"></a>
+        <a class="btn alt" href="#menu" data-t="heroMenu"></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>30</b><span data-t="statSeats"></span></div>
+        <div class="stat"><b>3</b><span data-t="statNannies"></span></div>
+        <div class="stat"><b>8–23</b><span data-t="statHours"></span></div>
+      </div>
     </div>
-    <svg class="hero-art" viewBox="0 0 420 360" role="img" aria-label="Иллюстрация кафе"><circle cx="340" cy="70" r="44" fill="#ffc857"/><g fill="#fff"><ellipse cx="88" cy="70" rx="46" ry="20"/><ellipse cx="118" cy="56" rx="30" ry="22"/></g><g class="float"><ellipse cx="110" cy="150" rx="24" ry="30" fill="#ff8a65"/><path d="M110 180 q-4 14 2 30" stroke="#2f2a44" fill="none" stroke-width="1.5"/></g><g class="float" style="animation-delay:1.2s"><ellipse cx="180" cy="128" rx="22" ry="28" fill="#7ec8ff"/><path d="M180 156 q4 14 -2 28" stroke="#2f2a44" fill="none" stroke-width="1.5"/></g><g class="float" style="animation-delay:2.4s"><ellipse cx="300" cy="150" rx="20" ry="26" fill="#b7a6ff"/><path d="M300 176 q-4 12 2 26" stroke="#2f2a44" fill="none" stroke-width="1.5"/></g><rect x="60" y="200" width="300" height="130" rx="14" fill="#fff" stroke="#2f2a44" stroke-width="3"/><rect x="50" y="176" width="320" height="30" rx="8" fill="#2bb3a3"/><g fill="#fff"><rect x="66" y="176" width="20" height="30"/><rect x="106" y="176" width="20" height="30"/><rect x="146" y="176" width="20" height="30"/><rect x="186" y="176" width="20" height="30"/><rect x="226" y="176" width="20" height="30"/><rect x="266" y="176" width="20" height="30"/><rect x="306" y="176" width="20" height="30"/></g><circle cx="130" cy="290" r="22" fill="#ffc857"/><rect x="126" y="268" width="8" height="8" rx="2" fill="#2f2a44"/><circle cx="235" cy="282" r="12" fill="#7ec8ff"/><rect x="226" y="296" width="18" height="24" rx="8" fill="#7ec8ff"/><circle cx="296" cy="280" r="12" fill="#ff8a65"/><rect x="287" y="294" width="18" height="24" rx="8" fill="#ff8a65"/><rect x="0" y="330" width="420" height="20" rx="6" fill="#bff0e4"/></svg>
-    </div>
+    <svg class="hero-art" viewBox="0 0 480 440" role="img" aria-label="Мама и малыш в кафе">
+      <path d="M240 36C345 26 440 110 442 222C444 334 356 420 240 418C126 416 34 350 36 226C38 108 136 46 240 36Z" fill="#FFD9C4"/>
+      <path d="M240 60C330 56 410 124 412 226C414 320 344 396 240 394C140 392 64 330 66 230C68 130 150 64 240 60Z" fill="#E9E2FF" opacity=".7"/>
+      <g class="drift"><ellipse cx="88" cy="96" rx="34" ry="14" fill="#fff"/><ellipse cx="112" cy="86" rx="22" ry="17" fill="#fff"/></g>
+      <g class="drift" style="animation-delay:-4s"><ellipse cx="392" cy="112" rx="30" ry="12" fill="#fff"/><ellipse cx="410" cy="104" rx="20" ry="14" fill="#fff"/></g>
+      <g class="bob"><path d="M400 210 q-8 46 4 90" stroke="#2F2A44" fill="none" stroke-width="1.6"/><ellipse cx="402" cy="190" rx="24" ry="29" fill="#FF8A65"/><path d="M398 216 l4 7 l4 -7z" fill="#FF8A65"/><ellipse cx="396" cy="180" rx="6" ry="9" fill="#fff" opacity=".5"/></g>
+      <g class="spin"><polygon points="68,180 76,202 98,202 80,216 88,238 68,224 48,238 56,216 38,202 60,202" fill="#FFC857"/></g>
+      <g class="bob" style="animation-delay:-2s"><path d="M420 330 c-10 -14 -30 -4 -20 12 l20 16 l20 -16 c10 -16 -10 -26 -20 -12z" fill="#2BB3A3"/></g>
+      <circle class="tw" cx="150" cy="150" r="6" fill="#FFC857"/>
+      <circle class="tw" cx="330" cy="260" r="5" fill="#2BB3A3" style="animation-delay:-1s"/>
+      <circle class="tw" cx="60" cy="300" r="5" fill="#FF8A65" style="animation-delay:-1.5s"/>
+      <!-- mom -->
+      <path d="M168 380 q6 -112 72 -122 q66 10 72 122z" fill="#2BB3A3"/>
+      <path d="M226 258 l14 22 l14 -22z" fill="#fff"/>
+      <rect x="229" y="250" width="22" height="16" rx="6" fill="#F5C6A0"/>
+      <circle cx="240" cy="214" r="44" fill="#F5C6A0"/>
+      <path d="M195 214 q-8 -58 46 -60 q56 2 46 60 q-6 -28 -22 -32 q-22 14 -50 6 q-14 6 -20 26z" fill="#3A2E4F"/>
+      <circle cx="240" cy="166" r="15" fill="#3A2E4F"/>
+      <g class="blink"><circle cx="226" cy="218" r="4.2" fill="#2F2A44"/><circle cx="254" cy="218" r="4.2" fill="#2F2A44"/></g>
+      <circle cx="216" cy="232" r="6" fill="#FF8A65" opacity=".45"/><circle cx="264" cy="232" r="6" fill="#FF8A65" opacity=".45"/>
+      <path d="M229 236 q11 10 22 0" stroke="#2F2A44" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="200" cy="318" r="12" fill="#F5C6A0"/>
+      <!-- table -->
+      <rect x="86" y="330" width="308" height="18" rx="9" fill="#F7C9A9"/>
+      <rect x="230" y="348" width="18" height="56" fill="#F7C9A9"/>
+      <rect x="270" y="296" width="32" height="34" rx="8" fill="#fff"/>
+      <path d="M302 306 q12 0 0 16" stroke="#fff" stroke-width="6" fill="none"/>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="steam" d="M280 286 q-6 -10 0 -18"/><path class="steam" style="animation-delay:-1s" d="M290 286 q6 -12 0 -22"/></g>
+      <!-- child -->
+      <circle cx="112" cy="300" r="28" fill="#F5C6A0"/>
+      <path d="M84 296 q2 -32 28 -32 q26 0 28 32 q-10 -14 -28 -14 q-18 0 -28 14z" fill="#FF8A65"/>
+      <rect x="88" y="330" width="48" height="62" rx="20" fill="#7EC8FF"/>
+      <circle cx="102" cy="302" r="3.2" fill="#2F2A44"/><circle cx="122" cy="302" r="3.2" fill="#2F2A44"/>
+      <path d="M104 314 q8 7 16 0" stroke="#2F2A44" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="60" y="392" width="38" height="30" rx="6" fill="#FF8A65"/>
+      <rect x="104" y="394" width="32" height="28" rx="6" fill="#FFC857"/>
+      <rect x="140" y="390" width="34" height="32" rx="6" fill="#2BB3A3"/>
+      <rect x="0" y="422" width="480" height="12" rx="6" fill="#BFF0E0"/>
+    </svg>
   </div>
 </div>
 
-<section id="zones">
+<div class="band" aria-hidden="true">
+  <div class="marq" id="marq"></div>
+</div>
+
+<section id="halls">
   <div class="wrap">
-    <h2 data-t="zonesTitle"></h2>
-    <div class="grid">
-      <div class="card"><svg class="zone-art" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#ffe9c7"/><path d="M60 110 Q150 10 240 110" stroke="#ff8a65" stroke-width="10" fill="none"/><path d="M75 110 Q150 26 225 110" stroke="#ffc857" stroke-width="8" fill="none"/><path d="M90 110 Q150 42 210 110" stroke="#2bb3a3" stroke-width="8" fill="none"/><rect x="50" y="110" width="40" height="30" rx="6" fill="#7ec8ff"/><rect x="100" y="112" width="34" height="28" rx="6" fill="#b7a6ff"/><rect x="200" y="110" width="44" height="30" rx="6" fill="#ff8a65"/><circle cx="262" cy="30" r="14" fill="#ffc857"/></svg><h3 data-t="zPlay"></h3><p data-t="zPlayText"></p></div>
-      <div class="card"><svg class="zone-art" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#c9f1ea"/><ellipse cx="60" cy="40" rx="14" ry="26" fill="#2bb3a3" transform="rotate(-30 60 40)"/><circle cx="140" cy="90" r="42" fill="#fff"/><circle cx="140" cy="90" r="28" fill="#f4f0e8"/><circle cx="132" cy="84" r="8" fill="#ff8a65"/><circle cx="150" cy="96" r="7" fill="#2bb3a3"/><rect x="222" y="62" width="32" height="36" rx="8" fill="#fff"/><path d="M254 72 q10 0 0 16" stroke="#fff" stroke-width="5" fill="none"/><path d="M232 52 q6 -10 0 -18 M244 52 q6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></svg><h3 data-t="zMain"></h3><p data-t="zMainText"></p></div>
-      <div class="card"><svg class="zone-art" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#d9ceff"/><rect x="100" y="40" width="100" height="70" rx="8" fill="#2f2a44"/><rect x="108" y="48" width="84" height="54" rx="4" fill="#7ec8ff"/><rect x="86" y="112" width="128" height="10" rx="5" fill="#2f2a44"/><rect x="226" y="84" width="30" height="34" rx="6" fill="#fff"/><rect x="40" y="96" width="34" height="26" rx="6" fill="#ff8a65"/><ellipse cx="42" cy="80" rx="12" ry="20" fill="#2bb3a3"/><ellipse cx="62" cy="76" rx="10" ry="18" fill="#2bb3a3"/></svg><h3 data-t="zBiz"></h3><p data-t="zBizText"></p></div>
-      <div class="card"><svg class="zone-art" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#cfe9ff"/><rect x="40" y="24" width="56" height="30" rx="12" fill="#fff"/><path d="M60 54 l-6 10 l12 -4z" fill="#fff"/><rect x="210" y="20" width="60" height="30" rx="12" fill="#ffc857"/><path d="M240 50 l6 10 l-12 -4z" fill="#ffc857"/><ellipse cx="150" cy="80" rx="70" ry="24" fill="#fff"/><circle cx="100" cy="40" r="10" fill="#ff8a65"/><circle cx="150" cy="36" r="10" fill="#ff8a65"/><circle cx="200" cy="40" r="10" fill="#ff8a65"/><circle cx="100" cy="122" r="10" fill="#2bb3a3"/><circle cx="150" cy="126" r="10" fill="#2bb3a3"/><circle cx="200" cy="122" r="10" fill="#2bb3a3"/></svg><h3 data-t="zNego"></h3><p data-t="zNegoText"></p></div>
-      <div class="card"><svg class="zone-art" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#ffd9cc"/><polygon points="120,0 100,86 140,86" fill="#ffc857" opacity=".55"/><polygon points="180,0 160,86 200,86" fill="#7ec8ff" opacity=".55"/><polygon points="60,120 240,120 222,86 78,86" fill="#fff"/><rect x="146" y="58" width="8" height="22" fill="#2f2a44"/><circle cx="150" cy="54" r="7" fill="#2f2a44"/><circle cx="80" cy="142" r="8" fill="#2bb3a3"/><circle cx="120" cy="146" r="8" fill="#b7a6ff"/><circle cx="180" cy="146" r="8" fill="#ff8a65"/><circle cx="220" cy="142" r="8" fill="#7ec8ff"/></svg><h3 data-t="zEvent"></h3><p data-t="zEventText"></p></div>
+    <div class="kicker" data-t="kHalls"></div>
+    <h2 data-t="zonesTitleHtml"></h2>
+    <p class="lead" data-t="zonesLead"></p>
+    <div class="halls">
+      <div class="hall reveal">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#FFE3D3"/><path d="M60 110 Q150 10 240 110" stroke="#FF8A65" stroke-width="10" fill="none"/><path d="M75 110 Q150 26 225 110" stroke="#FFC857" stroke-width="8" fill="none"/><path d="M90 110 Q150 42 210 110" stroke="#2BB3A3" stroke-width="8" fill="none"/><rect x="50" y="110" width="40" height="30" rx="6" fill="#7EC8FF"/><rect x="100" y="112" width="34" height="28" rx="6" fill="#CDBFFF"/><rect x="200" y="110" width="44" height="30" rx="6" fill="#FF8A65"/><circle cx="262" cy="30" r="14" fill="#FFC857" class="tw"/></svg>
+        <h3 data-t="zPlay"></h3><p data-t="zPlayText"></p>
+      </div>
+      <div class="hall reveal">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#BFF0E0"/><ellipse cx="60" cy="40" rx="14" ry="26" fill="#2BB3A3" transform="rotate(-30 60 40)"/><circle cx="140" cy="90" r="42" fill="#fff"/><circle cx="140" cy="90" r="28" fill="#F4F0E8"/><circle cx="132" cy="84" r="8" fill="#FF8A65"/><circle cx="150" cy="96" r="7" fill="#2BB3A3"/><rect x="222" y="62" width="32" height="36" rx="8" fill="#fff"/><path d="M254 72 q10 0 0 16" stroke="#fff" stroke-width="5" fill="none"/><path class="steam" d="M232 52 q6 -10 0 -18 M244 52 q6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none"/></svg>
+        <h3 data-t="zMain"></h3><p data-t="zMainText"></p>
+      </div>
+      <div class="hall reveal">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#E9E2FF"/><rect x="100" y="40" width="100" height="70" rx="8" fill="#2F2A44"/><rect x="108" y="48" width="84" height="54" rx="4" fill="#7EC8FF"/><rect x="86" y="112" width="128" height="10" rx="5" fill="#2F2A44"/><rect x="226" y="84" width="30" height="34" rx="6" fill="#fff"/><rect x="40" y="96" width="34" height="26" rx="6" fill="#FF8A65"/><ellipse cx="42" cy="80" rx="12" ry="20" fill="#2BB3A3"/><ellipse cx="62" cy="76" rx="10" ry="18" fill="#2BB3A3"/></svg>
+        <h3 data-t="zBiz"></h3><p data-t="zBizText"></p>
+      </div>
+      <div class="hall reveal">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#CFE9FF"/><rect x="40" y="24" width="56" height="30" rx="12" fill="#fff"/><path d="M60 54 l-6 10 l12 -4z" fill="#fff"/><rect x="210" y="20" width="60" height="30" rx="12" fill="#FFC857"/><path d="M240 50 l6 10 l-12 -4z" fill="#FFC857"/><ellipse cx="150" cy="80" rx="70" ry="24" fill="#fff"/><circle cx="100" cy="40" r="10" fill="#FF8A65"/><circle cx="150" cy="36" r="10" fill="#FF8A65"/><circle cx="200" cy="40" r="10" fill="#FF8A65"/><circle cx="100" cy="122" r="10" fill="#2BB3A3"/><circle cx="150" cy="126" r="10" fill="#2BB3A3"/><circle cx="200" cy="122" r="10" fill="#2BB3A3"/></svg>
+        <h3 data-t="zNego"></h3><p data-t="zNegoText"></p>
+      </div>
+      <div class="hall reveal" style="grid-column:span 6">
+        <svg viewBox="0 0 300 150" aria-hidden="true" style="max-height:200px"><rect width="300" height="150" fill="#FFD9CC"/><polygon points="120,0 100,86 140,86" fill="#FFC857" opacity=".55"/><polygon points="180,0 160,86 200,86" fill="#7EC8FF" opacity=".55"/><polygon points="60,120 240,120 222,86 78,86" fill="#fff"/><rect x="146" y="58" width="8" height="22" fill="#2F2A44"/><circle cx="150" cy="54" r="7" fill="#2F2A44"/><circle cx="80" cy="142" r="8" fill="#2BB3A3"/><circle cx="120" cy="146" r="8" fill="#CDBFFF"/><circle cx="180" cy="146" r="8" fill="#FF8A65"/><circle cx="220" cy="142" r="8" fill="#7EC8FF"/></svg>
+        <h3 data-t="zEvent"></h3><p data-t="zEventText"></p>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="menu">
   <div class="wrap">
-    <h2 data-t="menuTitle"></h2>
-    <div class="allergy" id="allergyBox"></div>
-    <p class="lead" data-t="allergyNote"></p>
+    <div class="menu-top">
+      <div>
+        <div class="kicker" data-t="kMenu"></div>
+        <h2 data-t="menuTitleHtml"></h2>
+      </div>
+      <div style="max-width:420px">
+        <div class="allergy" id="allergyBox"></div>
+        <p class="lead" style="font-size:15px;margin:10px 0 0" data-t="allergyNote"></p>
+      </div>
+    </div>
     <div class="menu-cols">
-      <div><h3 data-t="menuMain"></h3><div id="menuMain"></div></div>
-      <div><h3 data-t="menuKids"></h3><div id="menuKids"></div></div>
-      <div><h3 data-t="menuDrinks"></h3><div id="menuDrinks"></div></div>
+      <div class="menu-col reveal"><h3><span class="dot" style="background:var(--coral)"></span><span data-t="menuMain"></span></h3><div id="menuMain"></div></div>
+      <div class="menu-col kids reveal"><h3><span class="dot" style="background:var(--sun)"></span><span data-t="menuKids"></span></h3><div id="menuKids"></div></div>
+      <div class="menu-col reveal"><h3><span class="dot" style="background:var(--teal)"></span><span data-t="menuDrinks"></span></h3><div id="menuDrinks"></div></div>
     </div>
   </div>
 </section>
 
-<section id="nannies">
+<section id="nannies" class="nannies">
   <div class="wrap">
-    <h2 data-t="nanniesTitle"></h2>
+    <div class="kicker" data-t="kNannies"></div>
+    <h2 data-t="nanniesTitleHtml"></h2>
     <div class="note" data-t="nanniesDemo"></div>
-    <div class="grid" id="nannyGrid"></div>
+    <div class="nanny-grid" id="nannyGrid"></div>
   </div>
 </section>
 
 <section id="meetings">
   <div class="wrap">
-    <h2 data-t="meetTitle"></h2>
+    <div class="kicker" data-t="kMeet"></div>
+    <h2 data-t="meetTitleHtml"></h2>
     <div class="note" data-t="meetDemo"></div>
-    <div class="grid" id="eventList"></div>
+    <div class="meets" id="eventList"></div>
   </div>
 </section>
 
-<section id="book">
+<section id="book" class="book">
   <div class="wrap">
-    <h2 data-t="bookTitle"></h2>
+    <div class="kicker" data-t="kBook"></div>
+    <h2 data-t="bookTitleHtml"></h2>
     <div class="note" data-t="bDemo"></div>
     <div class="steps">
-      <div>
+      <div class="panel reveal">
         <h3 data-t="bStep1"></h3>
         <div class="chips" id="groupChips"></div>
         <h3 data-t="bStep2"></h3>
         <div class="chips" id="dayChips"></div>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
-          <div class="field"><label data-t="bStart"></label><select id="hourSel"></select></div>
-          <div class="field"><label data-t="bDur"></label><select id="durSel"></select></div>
+        <div class="two" style="margin-bottom:16px">
+          <div class="field" style="margin:0"><label data-t="bStart"></label><select id="hourSel"></select></div>
+          <div class="field" style="margin:0"><label data-t="bDur"></label><select id="durSel"></select></div>
         </div>
         <h3 data-t="bStep3"></h3>
         <svg class="map" id="map" viewBox="0 0 680 480" role="img"></svg>
         <div class="legend">
           <span><i style="background:#fff"></i><span data-t="bFree"></span></span>
-          <span><i style="background:#ebe6dc"></i><span data-t="bBusy"></span></span>
-          <span><i style="background:var(--sage)"></i><span data-t="bSelectedLegend"></span></span>
+          <span><i style="background:#eee9df"></i><span data-t="bBusy"></span></span>
+          <span><i style="background:var(--sun)"></i><span data-t="bSelectedLegend"></span></span>
         </div>
-        <p class="lead" style="margin:10px 0 0" id="selInfo"></p>
+        <p class="sel-info" id="selInfo"></p>
       </div>
-      <div>
+      <div class="panel reveal">
         <h3 data-t="bStep4"></h3>
         <form id="bookForm" novalidate>
           <div class="field"><label data-t="bName"></label><input id="fName" autocomplete="name"></div>
           <div class="field"><label data-t="bPhone"></label><input id="fPhone" type="tel" placeholder="+7 777 000 00 00"></div>
           <div class="field"><label data-t="bGuests"></label><input id="fGuests" type="number" min="1" max="20" value="1"></div>
-          <div class="field">
-            <label data-t="bAllergy"></label>
-            <div class="allergy" id="bookAllergy"></div>
-          </div>
+          <div class="field"><label data-t="bAllergy"></label><div class="allergy" id="bookAllergy"></div></div>
           <div class="field"><label data-t="bWish"></label><textarea id="fWish" rows="3" data-tp="bWishPh"></textarea></div>
           <div class="err" id="err"></div>
           <button class="btn" type="submit" data-t="bSubmit"></button>
@@ -248,93 +405,129 @@ footer .wrap{color:#cfc8e6}
 
 <section id="contacts">
   <div class="wrap">
-    <h2 data-t="contactsTitle"></h2>
-    <table class="hours" style="margin-bottom:16px"><tr><td data-t="hours"></td></tr></table>
-    <p class="contact-line"><span data-t="phone"></span>: <a href="tel:+77777777777">+7 777 777 77 77</a></p>
-    <p class="contact-line">WhatsApp: <a href="https://wa.me/77777777777" target="_blank" rel="noopener">+7 777 777 77 77</a></p>
+    <div class="contact reveal">
+      <div>
+        <div class="kicker" style="color:#fff;opacity:.9" data-t="kContacts"></div>
+        <h2 data-t="contactsTitleHtml"></h2>
+        <p class="hours" data-t="hours"></p>
+        <p><b data-t="phone"></b>: <a href="tel:+77777777777" style="color:#fff">+7 777 777 77 77</a></p>
+        <div class="contact-btns">
+          <a class="btn" href="tel:+77777777777" data-t="callBtn"></a>
+          <a class="btn wa" href="https://wa.me/77777777777" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 300 260" aria-hidden="true">
+        <circle cx="150" cy="130" r="112" fill="#fff" opacity=".18"/>
+        <rect x="88" y="60" width="124" height="180" rx="22" fill="#2F2A44"/>
+        <rect x="98" y="78" width="104" height="134" rx="10" fill="#FFF8F0"/>
+        <circle cx="150" cy="106" r="16" fill="#FF8A65"/>
+        <path d="M120 150 h60 M120 170 h44 M120 190 h52" stroke="#2BB3A3" stroke-width="7" stroke-linecap="round"/>
+        <circle class="tw" cx="60" cy="70" r="8" fill="#FFC857"/>
+        <circle class="tw" cx="250" cy="200" r="10" fill="#CDBFFF" style="animation-delay:-1s"/>
+        <circle class="tw" cx="240" cy="50" r="6" fill="#BFF0E0" style="animation-delay:-2s"/>
+      </svg>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap" data-t="footer"></div>
+  <div class="wrap"><span>Momсик</span><span data-t="footer"></span></div>
 </footer>
 
 <script>
 const T = {
 ru:{
 navZones:'Залы',navMenu:'Меню',navNannies:'Няни',navMeetings:'Встречи',navBook:'Бронь',navContacts:'Контакты',
-heroTitle:'Пока вы отдыхаете, мы заботимся о детях',heroText:'Кафе для мам с детьми: няни, игровая зона и тихие залы для работы и встреч.',heroBook:'Забронировать место',heroMenu:'Посмотреть меню',
-zonesTitle:'Наши залы',
+badge:'Кафе для мам и детей',heroTitleHtml:'Пока вы <span class="hl">отдыхаете</span>, мы заботимся о детях',
+heroText:'Няни присматривают за малышами, а вы спокойно пьёте кофе, встречаетесь с подругами или проводите переговоры.',
+heroBook:'Забронировать место',heroMenu:'Посмотреть меню',statSeats:'мест в зале',statNannies:'няни на смене',statHours:'часов в день',
+kHalls:'Наши залы',zonesTitleHtml:'Место для каждого <em>настроения</em>',zonesLead:'От игровой зоны с няней до переговорной на шестерых. Выберите, где вам удобнее.',
 zPlay:'Игровой зал',zPlayText:'Няни присматривают за детьми, пока вы отдыхаете. Два столика рядом для родителей с малышами.',
 zMain:'Обычный зал',zMainText:'Спокойно поесть и посидеть с подругами. 30 мест.',
 zBiz:'Бизнес-зал',zBizText:'Места для работы с ноутбуком и встреч. Розетки и тихая атмосфера.',
 zNego:'Переговорные',zNegoText:'Две закрытые переговорные по 6 мест.',
 zEvent:'Ивент-зал',zEventText:'Зал на 15–20 мест для мастер-классов, встреч и мероприятий для мам. Бронируется целиком.',
-menuTitle:'Меню',menuMain:'Основное меню',menuKids:'Детское меню',menuDrinks:'Напитки',
-allergyNote:'Отметьте аллергены ребёнка, и блюда с ними скроются. Меню для детей подходит родителям с любыми ограничениями.',
+kMenu:'Меню',menuTitleHtml:'Вкусно для мам <em>и малышей</em>',menuMain:'Основное меню',menuKids:'Детское меню',menuDrinks:'Напитки',
+allergyNote:'Отметьте аллергены ребёнка, и блюда с ними скроются.',
 alg_milk:'Молоко',alg_egg:'Яйцо',alg_gluten:'Глютен',alg_nuts:'Орехи',alg_fish:'Рыба',alg_soy:'Соя',
-nanniesTitle:'Наши няни',nanniesDemo:'Вымышленные персонажи. Демо-версия для учебного проекта.',years:'лет опыта',qual:'Квалификация',langs:'Языки',spec:'Специализация',
-meetTitle:'Встречи для мам',meetDemo:'Демо-анонсы мероприятий в ивент-зале.',seatsLeft:'мест осталось',register:'Записаться',registered:'Вы записаны',soldOut:'Мест нет',
-bookTitle:'Бронирование',bStep1:'1. Выберите зал',bStep2:'2. Дата и время',bStep3:'3. Стол или зал на карте',bStep4:'4. Ваши данные',
-bDate:'Дата',bStart:'Начало',bDur:'Длительность',h1:'1 час',h2:'2 часа',h3:'3 часа',
+kNannies:'Наши няни',nanniesTitleHtml:'Заботливые руки <em>для ваших детей</em>',nanniesDemo:'Вымышленные персонажи. Демо-версия для учебного проекта.',
+years:'лет опыта',qual:'Квалификация',langs:'Языки',spec:'Специализация',
+kMeet:'Встречи',meetTitleHtml:'Мамины встречи <em>и мастер-классы</em>',meetDemo:'Демо-анонсы мероприятий в ивент-зале.',seatsLeft:'мест осталось',register:'Записаться',registered:'Вы записаны',soldOut:'Мест нет',
+kBook:'Бронирование',bookTitleHtml:'Забронируйте <em>свой уголок</em>',
+bStep1:'1. Выберите зал',bStep2:'2. Дата и время',bStep3:'3. Стол или зал на карте',bStep4:'4. Ваши данные',
+bStart:'Начало',bDur:'Длительность',h1:'1 час',h2:'2 часа',h3:'3 часа',
 bName:'Имя',bPhone:'Телефон',bGuests:'Гостей',bAllergy:'Аллергии ребёнка',bWish:'Дополнительные пожелания',bWishPh:'Например, стульчик для кормления или тихое место',
 bSubmit:'Забронировать',bFree:'Свободно',bBusy:'Занято',bSelectedLegend:'Выбрано',bSelected:'Выбрано',bNone:'не выбрано',
 bDemo:'Демо: записи сохраняются только в этом браузере, письма и оплата не отправляются.',
 bDone:'Бронь подтверждена',bCode:'Код брони',bNew:'Новая бронь',
 errTable:'Выберите стол или зал на карте.',errName:'Введите имя.',errPhone:'Введите телефон, минимум 10 цифр.',errEnd:'Бронь должна заканчиваться до 23:00.',errBusy:'Это время уже занято.',errGuests:'Гостей больше, чем мест.',
-contactsTitle:'Контакты и часы работы',hours:'Ежедневно, с 8:00 до 23:00',phone:'Телефон',footer:'© Momсик, 2026 · Демо-версия для учебного проекта',
+kContacts:'Контакты',contactsTitleHtml:'Ждём вас <em>каждый день</em>',hours:'Ежедневно, с 8:00 до 23:00',phone:'Телефон',callBtn:'Позвонить',
+footer:'© Momсик, 2026 · Демо-версия для учебного проекта',
 g_play:'Игровой зал',g_main:'Обычный зал',g_biz:'Бизнес-зал',g_nego:'Переговорные',g_event:'Ивент-зал',
-room_nego:'Переговорная',room_event:'Ивент-зал'
+room_nego:'Переговорная',room_event:'Ивент-зал',
+marq:['Няни','Игровая зона','Мастер-классы','Бизнес-зал','Вкусное меню','Детское меню','Встречи для мам']
 },
 kk:{
 navZones:'Залдар',navMenu:'Мәзір',navNannies:'Бала күтушілер',navMeetings:'Кездесулер',navBook:'Брондау',navContacts:'Байланыс',
-heroTitle:'Сіз демалыңыз, балаларға біз қамқорлық жасаймыз',heroText:'Балалары бар аналарға арналған кафе: бала күтушілер, ойын аймағы және жұмыс пен кездесулерге арналған тыныш залдар.',heroBook:'Орын брондау',heroMenu:'Мәзірді көру',
-zonesTitle:'Біздің залдар',
+badge:'Балалары бар аналарға арналған кафе',heroTitleHtml:'Сіз <span class="hl">демалыңыз</span>, біз балаларға қамқорлық жасаймыз',
+heroText:'Бала күтушілер кішкентайларға қарайды, ал сіз кофе ішіп, достарыңызбен кездесіп, келіссөз жүргізе аласыз.',
+heroBook:'Орын брондау',heroMenu:'Мәзірді көру',statSeats:'залдағы орын',statNannies:'смена бойы күтуші',statHours:'сағат күнде',
+kHalls:'Біздің залдар',zonesTitleHtml:'Әр <em>көңіл-күйге</em> арналған орын',zonesLead:'Бала күтушісі бар ойын аймағынан бес адамға арналған келіссөз бөлмесіне дейін. Өзіңізге ыңғайлысын таңдаңыз.',
 zPlay:'Ойын залы',zPlayText:'Сіз демалғанда бала күтушілер балаларға қарайды. Малышы бар ата-аналарға арналған екі үстел жақын орналасқан.',
 zMain:'Қарапайым зал',zMainText:'Тыныш тамақтану және дос-құрбыларыңызбен отыру. 30 орын.',
 zBiz:'Бизнес-зал',zBizText:'Ноутбукпен жұмыс және кездесулерге арналған орындар. Розеткалар мен тыныш орта.',
 zNego:'Келіссөз бөлмелері',zNegoText:'Әрқайсысында 6 орны бар екі жабық келіссөз бөлмесі.',
 zEvent:'Ивент-зал',zEventText:'Аналарға арналған шеберлік сабақтары мен іс-шаралар үшін 15–20 орынға арналған зал. Толық брондалады.',
-menuTitle:'Мәзір',menuMain:'Негізгі мәзір',menuKids:'Балалар мәзірі',menuDrinks:'Сусындар',
+kMenu:'Мәзір',menuTitleHtml:'Аналар мен <em>кішкентайлар үшін дәмді</em>',menuMain:'Негізгі мәзір',menuKids:'Балалар мәзірі',menuDrinks:'Сусындар',
 allergyNote:'Баланың аллергендерін белгілеңіз, сәйкес тағамдар жасырылады.',
 alg_milk:'Сүт',alg_egg:'Жұмыртқа',alg_gluten:'Глютен',alg_nuts:'Жаңғақ',alg_fish:'Балық',alg_soy:'Соя',
-nanniesTitle:'Біздің бала күтушілер',nanniesDemo:'Ойдан шығарылған кейіпкерлер. Оқу жобасына арналған демо-нұсқа.',years:'жыл тәжірибе',qual:'Біліктілік',langs:'Тілдер',spec:'Мамандану',
-meetTitle:'Аналарға арналған кездесулер',meetDemo:'Ивент-залдағы іс-шаралардың демо-анонстары.',seatsLeft:'орын қалды',register:'Жазылу',registered:'Сіз жазылдыңыз',soldOut:'Орын жоқ',
-bookTitle:'Брондау',bStep1:'1. Залды таңдаңыз',bStep2:'2. Күн мен уақыт',bStep3:'3. Картадан үстел немесе зал таңдаңыз',bStep4:'4. Деректеріңіз',
-bDate:'Күн',bStart:'Басталуы',bDur:'Ұзақтығы',h1:'1 сағат',h2:'2 сағат',h3:'3 сағат',
+kNannies:'Біздің бала күтушілер',nanniesTitleHtml:'Балаларыңыз үшін <em>қамқор қолдар</em>',nanniesDemo:'Ойдан шығарылған кейіпкерлер. Оқу жобасына арналған демо-нұсқа.',
+years:'жыл тәжірибе',qual:'Біліктілік',langs:'Тілдер',spec:'Мамандану',
+kMeet:'Кездесулер',meetTitleHtml:'Аналар кездесулері <em>мен шеберлік сабақтары</em>',meetDemo:'Ивент-залдағы іс-шаралардың демо-анонстары.',seatsLeft:'орын қалды',register:'Жазылу',registered:'Сіз жазылдыңыз',soldOut:'Орын жоқ',
+kBook:'Брондау',bookTitleHtml:'Өз <em>бұрышыңызды</em> брондаңыз',
+bStep1:'1. Залды таңдаңыз',bStep2:'2. Күн мен уақыт',bStep3:'3. Картадан үстел немесе зал таңдаңыз',bStep4:'4. Деректеріңіз',
+bStart:'Басталуы',bDur:'Ұзақтығы',h1:'1 сағат',h2:'2 сағат',h3:'3 сағат',
 bName:'Аты',bPhone:'Телефон',bGuests:'Қонақ саны',bAllergy:'Баланың аллергиясы',bWish:'Қосымша тілектер',bWishPh:'Мысалы, тамақтандыру орындығы немесе тыныш орын',
 bSubmit:'Брондау',bFree:'Бос',bBusy:'Бос емес',bSelectedLegend:'Таңдалды',bSelected:'Таңдалды',bNone:'таңдалмады',
 bDemo:'Демо: жазбалар тек осы браузерде сақталады, хаттар мен төлем жіберілмейді.',
 bDone:'Брондау расталды',bCode:'Брондау коды',bNew:'Жаңа брондау',
 errTable:'Картадан үстел немесе залды таңдаңыз.',errName:'Атыңызды енгізіңіз.',errPhone:'Телефонды енгізіңіз, кемінде 10 сан.',errEnd:'Брондау 23:00-ге дейін аяқталуы керек.',errBusy:'Бұл уақыт бос емес.',errGuests:'Қонақ саны орыннан көп.',
-contactsTitle:'Байланыс және жұмыс уақыты',hours:'Күн сайын, 8:00-ден 23:00-ге дейін',phone:'Телефон',footer:'© Momсик, 2026 · Оқу жобасына арналған демо-нұсқа',
+kContacts:'Байланыс',contactsTitleHtml:'Сізді <em>күн сайын</em> күтеміз',hours:'Күн сайын, 8:00-ден 23:00-ге дейін',phone:'Телефон',callBtn:'Қоңырау шалу',
+footer:'© Momсик, 2026 · Оқу жобасына арналған демо-нұсқа',
 g_play:'Ойын залы',g_main:'Қарапайым зал',g_biz:'Бизнес-зал',g_nego:'Келіссөз бөлмелері',g_event:'Ивент-зал',
-room_nego:'Келіссөз бөлмесі',room_event:'Ивент-зал'
+room_nego:'Келіссөз бөлмесі',room_event:'Ивент-зал',
+marq:['Бала күтушілер','Ойын аймағы','Шеберлік сабақтары','Бизнес-зал','Дәмді мәзір','Балалар мәзірі','Аналар кездесуі']
 },
 en:{
 navZones:'Halls',navMenu:'Menu',navNannies:'Nannies',navMeetings:'Meetups',navBook:'Book',navContacts:'Contacts',
-heroTitle:'Relax while we take care of your kids',heroText:'A café for moms with kids: nannies, a play zone, and quiet halls for work and meetings.',heroBook:'Book a spot',heroMenu:'View menu',
-zonesTitle:'Our halls',
+badge:'A café for moms and kids',heroTitleHtml:'Relax while we <span class="hl">take care</span> of your kids',
+heroText:'Nannies look after the little ones while you enjoy your coffee, catch up with friends or hold a meeting.',
+heroBook:'Book a spot',heroMenu:'View menu',statSeats:'seats in the halls',statNannies:'nannies on shift',statHours:'hours a day',
+kHalls:'Our halls',zonesTitleHtml:'A place for every <em>mood</em>',zonesLead:'From a play zone with nannies to a meeting room for six. Choose what suits you.',
 zPlay:'Play hall',zPlayText:'Nannies look after the kids while you relax. Two tables nearby for parents with babies.',
 zMain:'Main hall',zMainText:'A calm place to eat and catch up with friends. 30 seats.',
 zBiz:'Business hall',zBizText:'Spots for laptop work and meetings. Power outlets and a quiet atmosphere.',
 zNego:'Meeting rooms',zNegoText:'Two private rooms, 6 seats each.',
 zEvent:'Event hall',zEventText:'A hall for 15–20 people for workshops and events for moms. Booked as a whole.',
-menuTitle:'Menu',menuMain:'Main menu',menuKids:'Kids\' menu',menuDrinks:'Drinks',
+kMenu:'Menu',menuTitleHtml:'Tasty for moms <em>and little ones</em>',menuMain:'Main menu',menuKids:'Kids\' menu',menuDrinks:'Drinks',
 allergyNote:'Tick your child\'s allergens and matching dishes will be hidden.',
 alg_milk:'Milk',alg_egg:'Egg',alg_gluten:'Gluten',alg_nuts:'Nuts',alg_fish:'Fish',alg_soy:'Soy',
-nanniesTitle:'Our nannies',nanniesDemo:'Fictional characters. Demo version for a study project.',years:'years of experience',qual:'Qualifications',langs:'Languages',spec:'Specialty',
-meetTitle:'Meetups for moms',meetDemo:'Demo announcements for events in the event hall.',seatsLeft:'seats left',register:'Register',registered:'You\'re registered',soldOut:'Sold out',
-bookTitle:'Booking',bStep1:'1. Choose a hall',bStep2:'2. Date and time',bStep3:'3. Table or room on the map',bStep4:'4. Your details',
-bDate:'Date',bStart:'Start',bDur:'Duration',h1:'1 hour',h2:'2 hours',h3:'3 hours',
+kNannies:'Our nannies',nanniesTitleHtml:'Caring hands <em>for your kids</em>',nanniesDemo:'Fictional characters. Demo version for a study project.',
+years:'years of experience',qual:'Qualifications',langs:'Languages',spec:'Specialty',
+kMeet:'Meetups',meetTitleHtml:'Moms\' meetups <em>and workshops</em>',meetDemo:'Demo announcements for events in the event hall.',seatsLeft:'seats left',register:'Register',registered:'You\'re registered',soldOut:'Sold out',
+kBook:'Booking',bookTitleHtml:'Book <em>your corner</em>',
+bStep1:'1. Choose a hall',bStep2:'2. Date and time',bStep3:'3. Table or room on the map',bStep4:'4. Your details',
+bStart:'Start',bDur:'Duration',h1:'1 hour',h2:'2 hours',h3:'3 hours',
 bName:'Name',bPhone:'Phone',bGuests:'Guests',bAllergy:'Child\'s allergies',bWish:'Additional wishes',bWishPh:'For example, a high chair or a quiet corner',
 bSubmit:'Book',bFree:'Free',bBusy:'Busy',bSelectedLegend:'Selected',bSelected:'Selected',bNone:'not selected',
 bDemo:'Demo: bookings are saved only in this browser; no emails or payments are sent.',
 bDone:'Booking confirmed',bCode:'Booking code',bNew:'New booking',
 errTable:'Please select a table or room on the map.',errName:'Please enter your name.',errPhone:'Please enter a phone number with at least 10 digits.',errEnd:'Booking must end by 23:00.',errBusy:'This time is already taken.',errGuests:'More guests than seats.',
-contactsTitle:'Contacts and hours',hours:'Daily, 8:00 to 23:00',phone:'Phone',footer:'© Momsik, 2026 · Demo version for a study project',
+kContacts:'Contacts',contactsTitleHtml:'We wait for you <em>every day</em>',hours:'Daily, 8:00 to 23:00',phone:'Phone',callBtn:'Call us',
+footer:'© Momsik, 2026 · Demo version for a study project',
 g_play:'Play hall',g_main:'Main hall',g_biz:'Business hall',g_nego:'Meeting rooms',g_event:'Event hall',
-room_nego:'Meeting room',room_event:'Event hall'
+room_nego:'Meeting room',room_event:'Event hall',
+marq:['Nannies','Play zone','Workshops','Business hall','Tasty menu','Kids\' menu','Moms\' meetups']
 }
 };
 let LANG = localStorage.getItem('momsik_lang') || 'ru';
@@ -345,6 +538,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const LOC = {ru:'ru-RU',kk:'kk-KZ',en:'en-US'};
 const DAYS = Array.from({length:7}, (_,i) => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); return d; });
 const fmtDay = d => d.toLocaleDateString(LOC[LANG], {weekday:'short', day:'numeric', month:'short'});
+const fmtBadge = d => ({day:d.getDate(), mon:d.toLocaleDateString(LOC[LANG],{month:'short'})});
 const ALLERGENS = ['milk','egg','gluten','nuts','fish','soy'];
 const MENU = [
  {cat:'main',p:2900,a:[],n:{ru:'Салат «Цезарь» с курицей',kk:'Тауықпен «Цезарь» салаты',en:'Caesar salad with chicken'}},
@@ -379,9 +573,9 @@ const MENU = [
  {cat:'drinks',p:1400,a:['milk'],n:{ru:'Молочный коктейль',kk:'Сүт коктейлі',en:'Milkshake'}}
 ];
 const NANNIES = [
- {name:'Айгерим Сейтказина',init:'АС',years:5,qual:{ru:'Педагог дошкольного воспитания, курсы первой помощи детям',kk:'Мектепке дейінгі тәрбие педагогы, балаларға алғашқы көмек курсы',en:'Early childhood educator, child first-aid course'},langs:{ru:'казахский, русский, английский',kk:'қазақ, орыс, ағылшын',en:'Kazakh, Russian, English'},spec:{ru:'Дети 1–4 года, игровые занятия',kk:'1–4 жастағы балалар, ойын сабақтары',en:'Ages 1–4, play activities'}},
- {name:'Мадина Ерқанатова',init:'МЕ',years:3,qual:{ru:'Няня-воспитатель, сертификат по безопасности в игровых зонах',kk:'Бала күтуші-тәрбиеші, ойын аймақтарының қауіпсіздігі сертификаты',en:'Nanny-educator, play area safety certificate'},langs:{ru:'казахский, русский',kk:'қазақ, орыс',en:'Kazakh, Russian'},spec:{ru:'Дети 3–7 лет, творчество и мелкая моторика',kk:'3–7 жастағы балалар, шығармашылық пен ұсақ моторика',en:'Ages 3–7, arts and fine motor skills'}},
- {name:'Динара Жумабекова',init:'ДЖ',years:4,qual:{ru:'Психолог детского развития, работа с аллергиями и питанием',kk:'Балалар дамуы психологы, аллергия мен тамақтануды күту',en:'Child development psychologist, allergy and nutrition care'},langs:{ru:'русский, английский',kk:'орыс, ағылшын',en:'Russian, English'},spec:{ru:'Новорождённые и малыши до 3 лет',kk:'Нәрестелер мен 3 жасқа дейінгі балалар',en:'Newborns and toddlers up to 3'}}
+ {name:'Айгерим Сейтказина',years:5,bg:'#FFE3D3',hair:'#3A2E4F',style:'bun',qual:{ru:'Педагог дошкольного воспитания, курсы первой помощи детям',kk:'Мектепке дейінгі тәрбие педагогы, балаларға алғашқы көмек курсы',en:'Early childhood educator, child first-aid course'},langs:{ru:'казахский, русский, английский',kk:'қазақ, орыс, ағылшын',en:'Kazakh, Russian, English'},spec:{ru:'Дети 1–4 года, игровые занятия',kk:'1–4 жастағы балалар, ойын сабақтары',en:'Ages 1–4, play activities'}},
+ {name:'Мадина Ерқанатова',years:3,bg:'#CDBFFF',hair:'#FF8A65',style:'curly',qual:{ru:'Няня-воспитатель, сертификат по безопасности в игровых зонах',kk:'Бала күтуші-тәрбиеші, ойын аймақтарының қауіпсіздігі сертификаты',en:'Nanny-educator, play area safety certificate'},langs:{ru:'казахский, русский',kk:'қазақ, орыс',en:'Kazakh, Russian'},spec:{ru:'Дети 3–7 лет, творчество и мелкая моторика',kk:'3–7 жастағы балалар, шығармашылық пен ұсақ моторика',en:'Ages 3–7, arts and fine motor skills'}},
+ {name:'Динара Жумабекова',years:4,bg:'#BFF0E0',hair:'#2F2A44',style:'long',qual:{ru:'Психолог детского развития, работа с аллергиями и питанием',kk:'Балалар дамуы психологы, аллергия мен тамақтануды күту',en:'Child development psychologist, allergy and nutrition care'},langs:{ru:'русский, английский',kk:'орыс, ағылшын',en:'Russian, English'},spec:{ru:'Новорождённые и малыши до 3 лет',kk:'Нәрестелер мен 3 жасқа дейінгі балалар',en:'Newborns and toddlers up to 3'}}
 ];
 const EVENTS = [
  {id:'e1',off:1,hour:11,cap:15,title:{ru:'Йога для мам',kk:'Аналарға арналған йога',en:'Yoga for moms'},desc:{ru:'Лёгкая растяжка, пока няни присматривают за детьми.',kk:'Бала күтушілер балаларға қарап тұрғанда жеңіл созылу жаттығулары.',en:'Gentle stretching while nannies look after the kids.'}},
@@ -443,26 +637,26 @@ function chairs(tb){
 function drawMap(){
   let s = '';
   ZONES.forEach(z => {
-    s += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="#f4efe6" stroke="#e0d8c8" stroke-width=".8"/>`;
+    s += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/>`;
     const lab = z.k.startsWith('nego') ? t('g_nego') + (z.k==='nego1'?' 1':' 2') : t(z.label);
-    s += `<text x="${z.x+12}" y="${z.y+22}" fill="#857f72" font-size="13" font-family="inherit">${esc(lab)}</text>`;
+    s += `<text x="${z.x+12}" y="${z.y+22}" font-size="13" font-family="Nunito">${esc(lab)}</text>`;
   });
+  s = `<g class="zone">${s}</g>`;
   TABLES.forEach(tb => {
     const busy = isBusy(tb.id, bk.day, bk.hour, bk.dur);
     const sel = bk.table === tb.id;
     const inTab = tb.g === bk.g;
     const cls = ['tb', sel ? 'sel' : (busy ? 'busy' : 'free'), inTab ? '' : 'dim'].join(' ');
-    const rx = tb.room ? 12 : 5;
+    const rx = tb.room ? 14 : 6;
     s += `<g class="${cls}" data-id="${tb.id}">`;
     s += `<rect x="${tb.x}" y="${tb.y}" width="${tb.w}" height="${tb.h}" rx="${rx}"/>`;
     s += chairs(tb);
-    if (tb.room) s += `<text x="${tb.x+tb.w/2}" y="${tb.y+tb.h/2+5}" text-anchor="middle" fill="#857f72" font-size="13">${esc(t(tb.label))}${tb.no?' '+tb.no:''}</text>`;
+    if (tb.room) s += `<text x="${tb.x+tb.w/2}" y="${tb.y+tb.h/2+5}" text-anchor="middle" fill="#8a7a5a" font-size="13" font-family="Nunito" font-weight="700">${esc(t(tb.label))}${tb.no?' '+tb.no:''}</text>`;
     s += `</g>`;
   });
   document.getElementById('map').innerHTML = s;
-  const info = document.getElementById('selInfo');
   const tb = TABLES.find(x => x.id === bk.table);
-  info.textContent = t('bSelected') + ': ' + (tb ? (tb.room ? t(tb.label) + (tb.no?' '+tb.no:'') : t('g_'+tb.g) + ', ' + tb.n + ' ' + (LANG==='en'?'seats':LANG==='kk'?'орын':'мест')) : t('bNone'));
+  document.getElementById('selInfo').textContent = t('bSelected') + ': ' + (tb ? (tb.room ? t(tb.label) + (tb.no?' '+tb.no:'') : t('g_'+tb.g) + ', ' + tb.n + ' ' + (LANG==='en'?'seats':LANG==='kk'?'орын':'мест')) : t('bNone'));
 }
 function renderGroupChips(){
   const keys = [['play','g_play'],['main','g_main'],['biz','g_biz'],['nego','g_nego'],['event','g_event']];
@@ -472,57 +666,68 @@ function renderDayChips(){
   document.getElementById('dayChips').innerHTML = DAYS.map((d,i) => `<button class="chip ${bk.day===i?'on':''}" data-day="${i}">${esc(fmtDay(d))}</button>`).join('');
 }
 function renderSelects(){
-  const hs = document.getElementById('hourSel'), ds = document.getElementById('durSel');
   let h = '';
   for (let x=8;x<=22;x++) h += `<option value="${x}" ${bk.hour===x?'selected':''}>${pad(x)}:00</option>`;
-  hs.innerHTML = h;
-  ds.innerHTML = [1,2,3].map(d => `<option value="${d}" ${bk.dur===d?'selected':''}>${t(d===1?'h1':d===2?'h2':'h3')}</option>`).join('');
+  document.getElementById('hourSel').innerHTML = h;
+  document.getElementById('durSel').innerHTML = [1,2,3].map(d => `<option value="${d}" ${bk.dur===d?'selected':''}>${t(d===1?'h1':d===2?'h2':'h3')}</option>`).join('');
 }
 function renderAllergyBoxes(){
-  const html = ALLERGENS.map(a => `<label><input type="checkbox" value="${a}" ${allergySel.includes(a)?'checked':''}> ${t('alg_'+a)}</label>`).join('');
-  document.getElementById('allergyBox').innerHTML = html;
+  document.getElementById('allergyBox').innerHTML = ALLERGENS.map(a => `<label><input type="checkbox" value="${a}" ${allergySel.includes(a)?'checked':''}> ${t('alg_'+a)}</label>`).join('');
   document.getElementById('bookAllergy').innerHTML = ALLERGENS.map(a => `<label><input type="checkbox" class="bkA" value="${a}"> ${t('alg_'+a)}</label>`).join('');
 }
 function renderMenu(){
   const pr = p => p.toLocaleString(LANG==='en'?'en-US':'ru-RU') + ' ₸';
-  const cats = {main:'menuMain', kids:'menuKids', drinks:'menuDrinks'};
-  Object.keys(cats).forEach(c => {
-    const el = document.getElementById(cats[c] === 'menuMain' ? 'menuMain' : (c==='kids'?'menuKids':'menuDrinks'));
-    el.innerHTML = MENU.filter(m => m.cat === c && !m.a.some(a => allergySel.includes(a))).map(m =>
-      `<div class="item"><div>${esc(m.n[LANG])}${m.a.length?`<small>${m.a.map(a=>esc(t('alg_'+a))).join(', ')}</small>`:''}</div><div class="price">${pr(m.p)}</div></div>`
+  [['main','menuMain'],['kids','menuKids'],['drinks','menuDrinks']].forEach(([c,id]) => {
+    document.getElementById(id).innerHTML = MENU.filter(m => m.cat === c && !m.a.some(a => allergySel.includes(a))).map(m =>
+      `<div class="dish"><div><b>${esc(m.n[LANG])}</b>${m.a.length?`<small>${m.a.map(a=>`<span class="tag">${esc(t('alg_'+a))}</span>`).join('')}</small>`:''}</div><div class="price">${pr(m.p)}</div></div>`
     ).join('');
   });
 }
+function avatar(n){
+  const hairs = {
+    bun:`<circle cx="60" cy="22" r="13" fill="${n.hair}"/><path d="M36 48 q0 -26 24 -26 q24 0 24 26 q-6 -12 -24 -14 q-18 2 -24 14z" fill="${n.hair}"/>`,
+    curly:`<circle cx="42" cy="34" r="11" fill="${n.hair}"/><circle cx="60" cy="26" r="12" fill="${n.hair}"/><circle cx="78" cy="34" r="11" fill="${n.hair}"/><circle cx="36" cy="48" r="9" fill="${n.hair}"/><circle cx="84" cy="48" r="9" fill="${n.hair}"/><path d="M38 50 q22 -30 44 0 q-8 -10 -22 -12 q-14 2 -22 12z" fill="${n.hair}"/>`,
+    long:`<path d="M34 60 q-4 -36 26 -38 q30 2 26 38 l4 40 q-16 6 -30 -2 q-14 8 -30 2z" fill="${n.hair}"/><path d="M38 46 q22 -24 44 0 q-10 -6 -22 -8 q-12 2 -22 8z" fill="${n.hair}"/>`
+  };
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="${n.bg}"/><path d="M18 120 q6 -34 42 -36 q36 2 42 36z" fill="#2BB3A3"/><path d="M50 84 l10 14 l10 -14z" fill="#fff"/><rect x="52" y="74" width="16" height="12" rx="5" fill="#F5C6A0"/>${hairs[n.style]}<circle cx="60" cy="56" r="24" fill="#F5C6A0"/><circle cx="51" cy="56" r="3" fill="#2F2A44"/><circle cx="69" cy="56" r="3" fill="#2F2A44"/><circle cx="46" cy="64" r="4" fill="#FF8A65" opacity=".45"/><circle cx="74" cy="64" r="4" fill="#FF8A65" opacity=".45"/><path d="M53 66 q7 6 14 0" stroke="#2F2A44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+}
 function renderNannies(){
   document.getElementById('nannyGrid').innerHTML = NANNIES.map(n => `
-    <div class="card">
-      <div class="avatar" aria-hidden="true">${esc(n.init)}</div>
+    <div class="nanny reveal">
+      ${avatar(n)}
       <h3>${esc(n.name)}</h3>
-      <p><b>${n.years}</b> ${esc(t('years'))}</p>
-      <p style="margin-top:8px"><b>${esc(t('qual'))}:</b> ${esc(n.qual[LANG])}</p>
-      <p style="margin-top:6px"><b>${esc(t('langs'))}:</b> ${esc(n.langs[LANG])}</p>
-      <p style="margin-top:6px"><b>${esc(t('spec'))}:</b> ${esc(n.spec[LANG])}</p>
+      <span class="yrs">${n.years} ${esc(t('years'))}</span>
+      <p><b>${esc(t('qual'))}:</b> ${esc(n.qual[LANG])}</p>
+      <p><b>${esc(t('langs'))}:</b> ${esc(n.langs[LANG])}</p>
+      <p><b>${esc(t('spec'))}:</b> ${esc(n.spec[LANG])}</p>
     </div>`).join('');
 }
 function renderEvents(){
   document.getElementById('eventList').innerHTML = EVENTS.map(e => {
-    const d = DAYS[e.off];
+    const d = DAYS[e.off], bd = fmtBadge(d);
     const left = e.cap - (regs[e.id]||0);
     let btn;
     if (mine.includes(e.id)) btn = `<button class="btn" disabled>${esc(t('registered'))}</button>`;
     else if (left <= 0) btn = `<button class="btn" disabled>${esc(t('soldOut'))}</button>`;
     else btn = `<button class="btn" data-reg="${e.id}">${esc(t('register'))}</button>`;
-    return `<div class="card" style="grid-column:1/-1"><div class="meet">
-      <div><h3>${esc(e.title[LANG])}</h3><p>${esc(e.desc[LANG])}</p>
-      <p class="when" style="margin-top:6px">${esc(fmtDay(d))}, ${pad(e.hour)}:00 · ${left} ${esc(t('seatsLeft'))}</p></div>
-      <div>${btn}</div></div></div>`;
+    return `<div class="meet reveal">
+      <div class="date"><div class="date-badge"><b>${bd.day}</b><span>${esc(bd.mon)}</span></div>
+      <div><h3>${esc(e.title[LANG])}</h3></div></div>
+      <p>${esc(e.desc[LANG])}</p>
+      <div class="seats">${pad(e.hour)}:00 · ${left} ${esc(t('seatsLeft'))}</div>
+      ${btn}</div>`;
   }).join('');
 }
 function renderStatic(){
-  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = t(el.dataset.t);
+    if (el.dataset.t.endsWith('Html')) el.innerHTML = v; else el.textContent = v;
+  });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
   document.documentElement.lang = LANG;
+  const items = T[LANG].marq.map(x => `<span>${esc(x)}</span>`).join('');
+  document.getElementById('marq').innerHTML = items + items;
 }
 function renderAll(){
   renderStatic(); renderAllergyBoxes(); renderMenu(); renderNannies(); renderEvents();
@@ -560,7 +765,7 @@ document.getElementById('eventList').addEventListener('click', e => {
   regs[id] = (regs[id]||0) + 1; mine.push(id);
   localStorage.setItem('momsik_reg', JSON.stringify(regs));
   localStorage.setItem('momsik_mine', JSON.stringify(mine));
-  renderEvents();
+  renderEvents(); markReveal();
 });
 document.getElementById('bookForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -580,42 +785,43 @@ document.getElementById('bookForm').addEventListener('submit', e => {
   else if (guests < 1 || guests > tb.n) msg = t('errGuests');
   if (msg) { err.textContent = msg; return; }
   const code = 'MS-' + Math.floor(1000 + Math.random()*9000);
-  const b = {code, table:tb.id, group:tb.g, date:dayKey(DAYS[bk.day]), day:bk.day, hour:bk.hour, dur:bk.dur, name, phone, guests, allergies, wish};
-  bookings.push(b);
+  bookings.push({code, table:tb.id, group:tb.g, date:dayKey(DAYS[bk.day]), hour:bk.hour, dur:bk.dur, name, phone, guests, allergies, wish});
   localStorage.setItem('momsik_bookings', JSON.stringify(bookings));
   const d = DAYS[bk.day];
   const box = document.getElementById('success');
   const place = tb.room ? t(tb.label) + (tb.no?' '+tb.no:'') : t('g_'+tb.g);
-  box.innerHTML = `<h3 style="margin:0 0 6px;color:var(--sage-d)">${esc(t('bDone'))}</h3>
+  box.innerHTML = `<h3 style="margin:0 0 8px">${esc(t('bDone'))}</h3>
     <p style="margin:0 0 4px"><b>${esc(t('bCode'))}:</b> ${esc(code)}</p>
-    <p style="margin:0 0 4px">${esc(place)} · ${esc(fmtDay(d))} · ${pad(b.hour)}:00–${pad(b.hour+b.dur)}:00</p>
-    <p style="margin:0 0 12px">${esc(name)}, ${esc(phone)}</p>
+    <p style="margin:0 0 4px">${esc(place)} · ${esc(fmtDay(d))} · ${pad(bk.hour)}:00–${pad(bk.hour+bk.dur)}:00</p>
+    <p style="margin:0 0 14px">${esc(name)}, ${esc(phone)}</p>
     <button class="btn alt" id="again" type="button">${esc(t('bNew'))}</button>`;
   box.style.display = 'block';
   document.getElementById('bookForm').style.display = 'none';
   document.getElementById('again').addEventListener('click', () => {
     box.style.display = 'none';
     document.getElementById('bookForm').style.display = 'block';
-    bk.table = null; document.getElementById('fName').value=''; document.getElementById('fPhone').value=''; document.getElementById('fWish').value='';
-    renderAll();
+    bk.table = null;
+    document.getElementById('fName').value=''; document.getElementById('fPhone').value=''; document.getElementById('fWish').value='';
+    drawMap();
   });
   bk.table = null;
   drawMap();
 });
 
-renderAll();
 function markReveal(){
   if (!window._io && 'IntersectionObserver' in window) {
     window._io = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); window._io.unobserve(en.target); }
     }), {threshold:.12});
   }
-  document.querySelectorAll('.card, .item, .meet, .map, .steps > div').forEach(el => {
-    if (el.classList.contains('reveal')) return;
-    el.classList.add('reveal');
+  document.querySelectorAll('.hall, .menu-col, .nanny, .meet, .panel, .contact').forEach(el => {
+    if (el.classList.contains('reveal') && el.dataset.rv) return;
+    if (!el.classList.contains('reveal')) el.classList.add('reveal');
+    el.dataset.rv = '1';
     if (window._io) window._io.observe(el); else el.classList.add('in');
   });
 }
+renderAll();
 </script>
 </body>
 </html>
